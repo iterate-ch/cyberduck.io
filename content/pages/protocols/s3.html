@@ -107,45 +107,63 @@
         <h2>Features</h2>
         <div class="alert alert-warning">
             <div class="row">
-                <div class="col-md-6">
-                    <p><span class="glyphicon glyphicon-ok-sign" aria-hidden="true"></span> <strong>Versioning
-                        and MFA</strong><br>
-                        Support for bucket versioning and Multi-Factor Authentication Delete. With versioning enabled,
-                        revert to
-                        any previous version of a file.</p>
-                </div>
-                <div class="col-md-6">
+                <div class="col-md-4">
                     <p><span class="glyphicon glyphicon-ok-sign" aria-hidden="true"></span>
-                        <strong>ACL</strong><br>
-                        Configure Access Control Lists (ACLs) for fine grained access permissions. Copy a signed URL for
-                        temporary access.</p>
+                        <strong><a href="https://docs.cyberduck.io/protocols/s3/#connecting-with-aws-console-sign-in">AWS Console Sign-In</a></strong><br>
+                        Connect with your AWS Management Console login in the web browser without creating access keys.
+                    </p>
+                </div>
+                <div class="col-md-4">
+                    <p><span class="glyphicon glyphicon-ok-sign" aria-hidden="true"></span>
+                        <strong><a href="https://docs.cyberduck.io/protocols/s3/#connecting-with-aws-iam-identity-center">Single Sign-On</a></strong><br>
+                        Connect with AWS IAM Identity Center, a web identity from your OpenID Connect provider or by assuming a role with AWS Security Token Service (STS) including multi-factor authentication. Reads profiles from <code>~/.aws</code>.
+                    </p>
+                </div>
+                <div class="col-md-4">
+                    <p><span class="glyphicon glyphicon-ok-sign" aria-hidden="true"></span>
+                        <strong><a href="https://docs.cyberduck.io/protocols/s3/#versions">File Versions</a></strong><br>
+                        Enable bucket versioning to view, revert and delete previous versions of files with optional MFA Delete.
+                    </p>
                 </div>
             </div>
             <div class="row">
-                <div class="col-md-6">
+                <div class="col-md-4">
                     <p><span class="glyphicon glyphicon-ok-sign" aria-hidden="true"></span>
-                        <strong>Bucket Lifecycle Configuration</strong><br>
-                        Configure S3 to archive objects in Glacier.
+                        <strong><a href="https://docs.cyberduck.io/protocols/s3/#storage-class">Storage Classes</a></strong><br>
+                        Choose Standard, Intelligent-Tiering, Infrequent Access, Glacier or Glacier Deep Archive and restore archived files from Glacier.
                     </p>
                 </div>
-                <div class="col-md-6">
+                <div class="col-md-4">
                     <p><span class="glyphicon glyphicon-ok-sign" aria-hidden="true"></span>
-                        <strong>Metadata</strong><br>
-                        You can edit standard HTTP headers and add custom HTTP headers to files to store metadata and
-                        control
-                        cache expire settings. Batch editing included.</p>
+                        <strong><a href="https://docs.cyberduck.io/protocols/s3/#lifecycle-configuration">Lifecycle Rules</a></strong><br>
+                        Transition files to Glacier or delete them after a number of days.
+                    </p>
+                </div>
+                <div class="col-md-4">
+                    <p><span class="glyphicon glyphicon-ok-sign" aria-hidden="true"></span>
+                        <strong><a href="https://docs.cyberduck.io/protocols/s3/#server-side-encryption-sse">Server Side Encryption</a></strong><br>
+                        Encrypt files with SSE-S3 (AES-256) or your own keys managed in AWS KMS.
+                    </p>
                 </div>
             </div>
             <div class="row">
-                <div class="col-md-6">
+                <div class="col-md-4">
                     <p><span class="glyphicon glyphicon-ok-sign" aria-hidden="true"></span>
-                        <strong>AWS Security Token Service (STS)</strong><br>
-                        Read credentials from ~/.aws/credentials and connect with AssumeRole from AWS Security Token
-                        Service (STS)
-                        with optional Multi-Factor Authentication (MFA).
+                        <strong><a href="https://docs.cyberduck.io/protocols/s3/#multipart-uploads">Multipart Uploads</a></strong><br>
+                        Upload large files in parallel parts that can be resumed when interrupted. Optionally use S3 Transfer Acceleration.
                     </p>
                 </div>
-                <div class="col-md-6">
+                <div class="col-md-4">
+                    <p><span class="glyphicon glyphicon-ok-sign" aria-hidden="true"></span>
+                        <strong><a href="https://docs.cyberduck.io/protocols/s3/#checksums">Checksum Verification</a></strong><br>
+                        Uploads are verified with checksums calculated on your computer to make sure no data is corrupted.
+                    </p>
+                </div>
+                <div class="col-md-4">
+                    <p><span class="glyphicon glyphicon-ok-sign" aria-hidden="true"></span>
+                        <strong><a href="https://docs.cyberduck.io/protocols/s3/#pre-signed-temporary-urls">Share and Distribute</a></strong><br>
+                        Copy pre-signed URLs that expire, edit ACLs, edit metadata and configure CloudFront distributions and website endpoints.
+                    </p>
                 </div>
             </div>
         </div>

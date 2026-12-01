@@ -37,22 +37,66 @@
             </div>
         </div>
         <h3>Features</h3>
-        <p>No compromise accessing your SFTP servers with all the bells and whistles.
-        </p>
         <div class="alert alert-warning">
             <div class="row">
-                <div class="col-md-6">
+                <div class="col-md-4">
                     <p><span class="glyphicon glyphicon-ok-sign" aria-hidden="true"></span>
-                        <strong>Interoperability</strong><br>
-                        Read settings from your existing OpenSSH configuration options
-                        including Host aliases, public key authentication preferences and default login user.
-                        Integration with Terminal.app to open the current working directory in a shell.
+                        <strong><a href="https://docs.cyberduck.io/protocols/sftp/#public-key-authentication">Public Key Authentication</a></strong><br>
+                        Use OpenSSH and PuTTY private keys of type RSA, ECDSA and Ed25519.
                     </p>
                 </div>
-                <div class="col-md-6">
+                <div class="col-md-4">
                     <p><span class="glyphicon glyphicon-ok-sign" aria-hidden="true"></span>
-                        <strong>Archives</strong><br>
-                        Archive and expand TAR &amp; ZIP files remotely over SSH.</p></div>
+                        <strong><a href="https://docs.cyberduck.io/protocols/sftp/#public-key-authentication-using-ssh-agent">SSH Agent and Smartcards</a></strong><br>
+                        Authenticate using the SSH agent, Pageant or a PKCS#11 smartcard.
+                    </p>
+                </div>
+                <div class="col-md-4">
+                    <p><span class="glyphicon glyphicon-ok-sign" aria-hidden="true"></span>
+                        <strong><a href="https://docs.cyberduck.io/protocols/sftp/#openssh-user-certificate-authentication">SSH Certificates</a></strong><br>
+                        Authenticate with user certificates and verify host certificates signed by a certificate authority.
+                    </p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-4">
+                    <p><span class="glyphicon glyphicon-ok-sign" aria-hidden="true"></span>
+                        <strong><a href="https://docs.cyberduck.io/protocols/sftp/#configuration-file">OpenSSH Configuration</a></strong><br>
+                        Reads host aliases, identity files and other settings from your existing <code>~/.ssh/config</code>.
+                    </p>
+                </div>
+                <div class="col-md-4">
+                    <p><span class="glyphicon glyphicon-ok-sign" aria-hidden="true"></span>
+                        <strong><a href="https://docs.cyberduck.io/protocols/sftp/#connect-via-ssh-tunnel-through-bastion-server">Bastion Hosts</a></strong><br>
+                        Connect through a jump server with <code>ProxyJump</code> or <code>ProxyCommand</code>.
+                    </p>
+                </div>
+                <div class="col-md-4">
+                    <p><span class="glyphicon glyphicon-ok-sign" aria-hidden="true"></span>
+                        <strong><a href="https://docs.cyberduck.io/protocols/sftp/#one-time-passcodes-2fa">Two-Factor and Kerberos</a></strong><br>
+                        One-time passcodes from DUO, SecurID or Google Authenticator and Kerberos (GSSAPI) authentication.
+                    </p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-4">
+                    <p><span class="glyphicon glyphicon-ok-sign" aria-hidden="true"></span>
+                        <strong>Server Side Copy</strong><br>
+                        Files are copied on the server without downloading and uploading again.
+                    </p>
+                </div>
+                <div class="col-md-4">
+                    <p><span class="glyphicon glyphicon-ok-sign" aria-hidden="true"></span>
+                        <strong><a href="https://docs.cyberduck.io/protocols/sftp/#supported-algorithms">Strong Ciphers</a></strong><br>
+                        Supports ChaCha20-Poly1305, AES-GCM and Curve25519 key exchange.
+                    </p>
+                </div>
+                <div class="col-md-4">
+                    <p><span class="glyphicon glyphicon-ok-sign" aria-hidden="true"></span>
+                        <strong><a href="https://docs.cyberduck.io/protocols/sftp/#open-in-terminal">Terminal and Archives</a></strong><br>
+                        Open the current folder in Terminal or PuTTY. Create and expand ZIP and TAR archives on the server.
+                    </p>
+                </div>
             </div>
         </div>
     </body>

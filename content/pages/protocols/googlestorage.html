@@ -17,7 +17,7 @@
                 </h2>
                 <p>
                     <span class="glyphicon glyphicon-question-sign" aria-hidden="true"></span>
-                    <a href="https://docs.cyberduck.io/protocols/googlestorage/">Documentation</a>
+                    <a href="https://docs.cyberduck.io/protocols/googlecloudstorage/">Documentation</a>
                 </p>
                 <div class="thumbnail">
                     <img class="img-responsive" src="//cdn.cyberduck.io/img/screenshots/screenshot-googlestorage-info.png"/>
@@ -32,25 +32,55 @@
             <div class="row">
                 <div class="col-md-4">
                     <p><span class="glyphicon glyphicon-ok-sign" aria-hidden="true"></span>
-                        <strong>Create Buckets</strong><br>
-                        Both US and Europe locations are supported and share files securely with an authenticated URLs.
+                        <strong><a href="https://docs.cyberduck.io/protocols/googlecloudstorage/#oauth-2-0-access">OAuth Login</a></strong><br>
+                        Sign in with your Google account in the web browser. Optionally use your own OAuth client ID.
                     </p>
                 </div>
                 <div class="col-md-4">
                     <p><span class="glyphicon glyphicon-ok-sign" aria-hidden="true"></span>
-                        <strong>Website Configuration</strong><br>
-                        To host a static website on Google Cloud Storage, It is possible to define a bucket as a Website
-                        Endpoint. The configuration in <em>File → Info (⌘-I) → Distribution</em> allows you to enable
-                        website
-                        configuration.
+                        <strong><a href="https://docs.cyberduck.io/protocols/googlecloudstorage/#storage-class">Storage Classes</a></strong><br>
+                        Set the default storage class for uploads and change the storage class of files.
                     </p>
                 </div>
                 <div class="col-md-4">
                     <p><span class="glyphicon glyphicon-ok-sign" aria-hidden="true"></span>
-                        <strong>Bucket Logging</strong><br>
-                        Configure bucket access logging to get statistics
-                        with <a
-                                href="https://qloudstat.com">Qloudstat</a>. </p>
+                        <strong><a href="https://docs.cyberduck.io/protocols/googlecloudstorage/#creating-a-bucket">Bucket Locations</a></strong><br>
+                        Choose the location for new buckets.
+                    </p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-4">
+                    <p><span class="glyphicon glyphicon-ok-sign" aria-hidden="true"></span>
+                        <strong><a href="https://docs.cyberduck.io/protocols/googlecloudstorage/#versioning">File Versions</a></strong><br>
+                        Enable versioning to view, revert and delete previous versions of files.
+                    </p>
+                </div>
+                <div class="col-md-4">
+                    <p><span class="glyphicon glyphicon-ok-sign" aria-hidden="true"></span>
+                        <strong><a href="https://docs.cyberduck.io/protocols/googlecloudstorage/#acls">Access Control</a></strong><br>
+                        Set predefined ACLs and grant access to users, Google Groups or Google Workspace domains. Create buckets with uniform bucket-level access.
+                    </p>
+                </div>
+                <div class="col-md-4">
+                    <p><span class="glyphicon glyphicon-ok-sign" aria-hidden="true"></span>
+                        <strong><a href="https://docs.cyberduck.io/protocols/googlecloudstorage/#metadata">Metadata</a></strong><br>
+                        Edit HTTP headers. The modification date of uploaded files is retained.
+                    </p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-4">
+                    <p><span class="glyphicon glyphicon-ok-sign" aria-hidden="true"></span>
+                        <strong><a href="https://docs.cyberduck.io/protocols/googlecloudstorage/#website-configuration">Website and Logging</a></strong><br>
+                        Configure a bucket as a website endpoint and enable access logging.
+                    </p>
+                </div>
+                <div class="col-md-4">
+                    <p><span class="glyphicon glyphicon-ok-sign" aria-hidden="true"></span>
+                        <strong>Checksum Verification</strong><br>
+                        Uploads are verified with checksums calculated on your computer.
+                    </p>
                 </div>
             </div>
         </div>

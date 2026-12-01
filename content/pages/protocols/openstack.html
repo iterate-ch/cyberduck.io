@@ -58,29 +58,41 @@
             <div class="row">
                 <div class="col-md-4">
                     <p><span class="glyphicon glyphicon-ok-sign" aria-hidden="true"></span>
-                        <strong>Large object uploads</strong><br>
-                        Resumable dynamic segmented part uploads for files larger than 5GB. Large uploads can be resumed
-                        when interrupted and make use of multiple concurrent connections for faster transfer rates.
+                        <strong><a href="https://docs.cyberduck.io/protocols/openstack/#authentication-with-keystone-3-0-for-context-v3-tokens">Keystone Authentication</a></strong><br>
+                        Authenticate with Keystone v2 and v3 including tenant and project scoping.
                     </p>
                 </div>
                 <div class="col-md-4">
                     <p><span class="glyphicon glyphicon-ok-sign" aria-hidden="true"></span>
-                        <strong>Temporary URLs</strong><br>
-                        A private object stored in OpenStack Swift can be made publicly available for a limited time
-                        using a
-                        signed URL. The signed URL can be used by anyone to download the object, yet it includes a date
-                        and
-                        time after which the URL will no longer work. Copy the signed URL from <em>Edit → Copy URL→
-                            Signed
-                            URL</em>.
+                        <strong><a href="https://docs.cyberduck.io/protocols/openstack/#regions">Multiple Regions</a></strong><br>
+                        Containers from all regions are listed together.
                     </p>
                 </div>
                 <div class="col-md-4">
                     <p><span class="glyphicon glyphicon-ok-sign" aria-hidden="true"></span>
-                        <strong>CDN</strong><br>
-                        You can CDN enable the container using <em>File → Info → Distribution (CDN)</em> if supported by
-                        the
-                        provider. </p>
+                        <strong><a href="https://docs.cyberduck.io/protocols/openstack/#large-uploads">Large Object Uploads</a></strong><br>
+                        Segmented uploads for files larger than 5GB using multiple connections that can be resumed when interrupted.
+                    </p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-4">
+                    <p><span class="glyphicon glyphicon-ok-sign" aria-hidden="true"></span>
+                        <strong><a href="https://docs.cyberduck.io/protocols/openstack/#temporary-urls">Temporary URLs</a></strong><br>
+                        Share private files with signed URLs that expire.
+                    </p>
+                </div>
+                <div class="col-md-4">
+                    <p><span class="glyphicon glyphicon-ok-sign" aria-hidden="true"></span>
+                        <strong><a href="https://docs.cyberduck.io/protocols/openstack/#distribution-cdn">CDN</a></strong><br>
+                        Enable the CDN for a container if supported by the provider.
+                    </p>
+                </div>
+                <div class="col-md-4">
+                    <p><span class="glyphicon glyphicon-ok-sign" aria-hidden="true"></span>
+                        <strong>Checksum Verification</strong><br>
+                        Uploads are verified with checksums calculated on your computer.
+                    </p>
                 </div>
             </div>
         </div>
@@ -349,10 +361,7 @@
                                         <span>🇫🇷</span>
                                     </h3>
                                     <blockquote>
-                                        <p>hubiC, the online storage solution, was developed by the OVH group, a French
-                                            company
-                                            specialised in data hosting. Datacentres in France: Roubaix, Gravelines and
-                                            Strasbourg.</p>
+                                        <p>Object storage from OVHcloud, a French company specialised in data hosting.</p>
                                     </blockquote>
                                 </div>
                                 <p>
