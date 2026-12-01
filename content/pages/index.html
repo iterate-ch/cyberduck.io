@@ -65,8 +65,10 @@
                 </h2>
             </div>
             <div class="container">
-                <h2 class="headling">Share files.
-                    <small></small>
+                <h2 class="headline">Share files.
+                    <small>Create <a href="https://docs.cyberduck.io/cyberduck/share/">share links</a> for files and
+                        folders with the native sharing features of your cloud storage provider.
+                    </small>
                 </h2>
                 <div class="row">
                     <div class="col-md-4">
@@ -77,8 +79,105 @@
                         </p>
                     </div>
                     <div class="col-md-4">
+                        <p><span class="glyphicon glyphicon-ok-sign" aria-hidden="true"></span> <strong>Share
+                            Links</strong><br>
+                            Create shared links for Dropbox, Google Drive, Microsoft OneDrive &amp; SharePoint, Box,
+                            Nextcloud, ownCloud, DRACOON and Backblaze B2. Optionally protect links with a password.
+                        </p>
                     </div>
                     <div class="col-md-4">
+                        <p><span class="glyphicon glyphicon-ok-sign" aria-hidden="true"></span> <strong>Request
+                            Files</strong><br>
+                            Create upload share links to let others drop files into a folder in Dropbox, Box,
+                            Nextcloud and ownCloud.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="container">
+                <h2 class="headline">Cloud storage made for professionals.
+                    <small>Make use of advanced features of your cloud storage provider without leaving the
+                        browser.
+                    </small>
+                </h2>
+                <div class="row">
+                    <div class="col-md-4">
+                        <p><span class="glyphicon glyphicon-ok-sign" aria-hidden="true"></span>
+                            <strong>File Versions</strong><br>
+                            View, revert and delete previous versions of files in the Info window for S3, Backblaze B2,
+                            Dropbox, Google Drive, Google Cloud Storage, OneDrive, SharePoint, Nextcloud and ownCloud.
+                        </p>
+                    </div>
+                    <div class="col-md-4">
+                        <p><span class="glyphicon glyphicon-ok-sign" aria-hidden="true"></span>
+                            <strong>Shared &amp; Team Drives</strong><br>
+                            Access Google shared drives, Dropbox team folders, Microsoft SharePoint sites and document
+                            libraries, items shared with you in OneDrive and spaces in ownCloud Infinite Scale and
+                            OpenCloud.
+                        </p>
+                    </div>
+                    <div class="col-md-4">
+                        <p><span class="glyphicon glyphicon-ok-sign" aria-hidden="true"></span>
+                            <strong>Storage Classes</strong><br>
+                            Choose storage classes including S3 Intelligent-Tiering, Glacier and Glacier Deep Archive
+                            or Google Cloud Storage classes. Restore archived files from Glacier.
+                        </p>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-4">
+                        <p><span class="glyphicon glyphicon-ok-sign" aria-hidden="true"></span>
+                            <strong>Fast Search</strong><br>
+                            Find files instantly using the search API of S3, Dropbox, Google Drive and OneDrive without
+                            recursively listing folders.
+                        </p>
+                    </div>
+                    <div class="col-md-4">
+                        <p><span class="glyphicon glyphicon-ok-sign" aria-hidden="true"></span>
+                            <strong>Data Integrity</strong><br>
+                            Checksums of uploads and downloads are verified for S3, Backblaze B2, Dropbox,
+                            Google Drive, Google Cloud Storage, Box and OpenStack Swift.
+                        </p>
+                    </div>
+                    <div class="col-md-4">
+                        <p><span class="glyphicon glyphicon-ok-sign" aria-hidden="true"></span>
+                            <strong>Bucket Configuration</strong><br>
+                            Configure versioning, lifecycle rules, transfer acceleration, server side encryption
+                            with AWS KMS and access control lists for buckets and files.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="container">
+                <h2 class="headline">Sign in the way your organization does.
+                    <small>Connect with single sign-on and temporary credentials instead of long-lived access keys.
+                        Use <a href="https://docs.cyberduck.io/protocols/profiles/">connection profiles</a> to
+                        preconfigure settings for your team.
+                    </small>
+                </h2>
+                <div class="row">
+                    <div class="col-md-4">
+                        <p><span class="glyphicon glyphicon-ok-sign" aria-hidden="true"></span>
+                            <strong>AWS</strong><br>
+                            Sign in with AWS IAM Identity Center (SSO) or the AWS Console browser sign-in. Assume roles
+                            with AWS Security Token Service (STS) including multi-factor authentication. Reads profiles
+                            and <code>credential_process</code> from your <code>~/.aws</code> configuration.
+                        </p>
+                    </div>
+                    <div class="col-md-4">
+                        <p><span class="glyphicon glyphicon-ok-sign" aria-hidden="true"></span>
+                            <strong>OpenID Connect</strong><br>
+                            Obtain temporary credentials for S3 using a web identity from your OpenID Connect provider
+                            such as Microsoft Entra ID or Google. Authenticate with Microsoft Entra ID for Azure
+                            Storage.
+                        </p>
+                    </div>
+                    <div class="col-md-4">
+                        <p><span class="glyphicon glyphicon-ok-sign" aria-hidden="true"></span>
+                            <strong>SSH</strong><br>
+                            Authenticate using SSH certificates and the OpenSSH agent. Connect through bastion hosts
+                            with <code>ProxyJump</code> and <code>ProxyCommand</code> from your OpenSSH configuration.
+                        </p>
                     </div>
                 </div>
             </div>
@@ -187,13 +286,27 @@
                     <div class="col-md-4">
                         <p><span class="glyphicon glyphicon-ok-sign" aria-hidden="true"></span>
                         <strong>Copy</strong>
-                        Copy files directly between servers.</p>
+                        Copy files directly between servers. Within the same server, files are copied server side
+                            without downloading and uploading again where supported by the protocol.</p>
                     </div>
                     <div class="col-md-4">
                         <p><span class="glyphicon glyphicon-ok-sign" aria-hidden="true"></span>
                         <strong>Synchronization</strong>
                         Synchronize local with remote directories (and vice versa) and get a preview of affected
                             files before any action is taken.</p>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-4">
+                        <p><span class="glyphicon glyphicon-ok-sign" aria-hidden="true"></span>
+                        <strong>Segmented Transfers</strong>
+                        Download large files in segments using multiple connections and upload with multipart
+                            uploads to S3, Backblaze B2, Box and OpenStack Swift.</p>
+                    </div>
+                    <div class="col-md-4">
+                        <p><span class="glyphicon glyphicon-ok-sign" aria-hidden="true"></span>
+                        <strong>Preserve Timestamps</strong>
+                        Retain the modification date of uploaded files in metadata for cloud storage.</p>
                     </div>
                 </div>
 
