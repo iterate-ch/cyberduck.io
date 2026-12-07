@@ -24,10 +24,10 @@ The server must run OpenSSH 8.2 or later.
 Keys on a smartcard, a PIV, CAC or OpenPGP card or a YubiKey with the PIV application, are read using the PKCS#11 module of the card, the equivalent of `ssh -I`. You enter the PIN of the card once and the card stays unlocked until you quit the application.
 
 -   **macOS.** The [OpenSC](https://github.com/OpenSC/OpenSC) module is bundled and used by default, so a supported card works with no further configuration. Use a different module from the vendor of your card with `PKCS11Provider` in `~/.ssh/config`.
--   **Windows.** Install [OpenSC](https://github.com/OpenSC/OpenSC/releases) (64-bit) and the module is found in its default installation folder. Use a module from the vendor of your card with `PKCS11Provider` in `~/.ssh/config`.
+-   **Windows.** Install [OpenSC](https://github.com/OpenSC/OpenSC/releases) (64-bit) and refer to its module, or a module from the vendor of your card, with `PKCS11Provider` in `~/.ssh/config`. Alternatively set the [hidden configuration option](https://docs.cyberduck.io/tutorials/hidden_properties/) `connection.keystore.pkcs11.library.find` to `true` to use OpenSC from its default installation folder.
 -   **Limit the keys offered.** Select the public key file of the key on the card in _SSH Private Key_, or use `IdentitiesOnly`, to avoid _Too many authentication failures_ with cards holding several keys. Set `PKCS11Provider none` for hosts where the card should not be used.
 
-The same module can also provide a client certificate from the smartcard for mutual TLS with WebDAV and FTP-SSL, as described in [Client Certificate on Smartcard](https://docs.cyberduck.io/protocols/webdav/#client-certificate-on-smartcard). On Windows, certificates on a smartcard with a driver installed are usually found in the Windows certificate store already.
+The module can also provide a client certificate from the smartcard for mutual TLS with WebDAV and FTP-SSL, as described in [Client Certificate on Smartcard](https://docs.cyberduck.io/protocols/webdav/#client-certificate-on-smartcard). `PKCS11Provider` only applies to SFTP. On Windows, the module for client certificates is enabled with the hidden configuration option instead, and certificates on a smartcard with a driver installed are usually found in the Windows certificate store already.
 
 ## Kerberos
 
