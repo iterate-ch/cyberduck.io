@@ -23,7 +23,7 @@ body > header.index {
 }
 
 body > header.default {
-    background-color: #eee;
+    background-color: #f5f5f5;
 }
 
 a:hover, a:focus {
@@ -136,20 +136,36 @@ a:hover, a:focus {
 }
 
 body {
-    font-family: -apple-system, "Droid Sans", sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Droid Sans", "Helvetica Neue", Arial, sans-serif;
     font-size: 18px;
+    color: #333;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
 }
 
 h1, h2, h3, h4, h5, h6 {
-    font-family: -apple-system, "Droid Sans", sans-serif;
-    font-weight: bold;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Droid Sans", "Helvetica Neue", Arial, sans-serif;
+    font-weight: 600;
+    letter-spacing: -.01em;
+    color: #2c2c2c;
 }
 
 body > footer {
     min-height: 50px;
-    padding-top: 20px;
-    padding-bottom: 20px;
+    margin-top: 40px;
+    padding-top: 24px;
+    padding-bottom: 28px;
+    border-top: 1px solid #e5e5e5;
     font-size: 70%;
+    color: #888;
+}
+
+body > footer a {
+    color: #666;
+}
+
+body > footer a:hover, body > footer a:focus {
+    color: #2c2c2c;
 }
 
 body section#social {
@@ -158,7 +174,7 @@ body section#social {
 
 body section#products {
     background-color: #ffd54f;
-    border-bottom: 2px solid #ccc;
+    border-bottom: 1px solid rgba(0, 0, 0, .08);
 }
 
 body section#content > section#protocols {
@@ -332,14 +348,15 @@ a.img-thumbnail:hover {
         text-align: center;
         color: #333333;
         background-color: #ffffff;
-        border: 1px solid #cccccc;
-        border-radius: 4px;
+        border: 1px solid #d5d5d5;
+        border-radius: 8px;
     }
 
     .navbar-default .navbar-nav > li > a.navbar-link:hover,
     .navbar-default .navbar-nav > li > a.navbar-link:focus {
-        color: #333333;
-        background-color: #e6e6e6;
+        color: #2c2c2c;
+        background-color: #f5f5f5;
+        border-color: #bbb;
     }
 
     /* links wrapping a button (Download, Donate): the button is the visual item */
@@ -369,5 +386,436 @@ a.img-thumbnail:hover {
 
     .navbar-default .navbar-nav .dropdown-menu > li > a {
         text-align: center;
+    }
+}
+
+/* Refresh: lighter borders, rounder corners and tinted labels, matching the blog */
+
+.navbar-default .navbar-nav > li > a {
+    color: #777;
+    transition: color .15s;
+}
+
+.navbar-default .navbar-nav > li > a:hover, .navbar-default .navbar-nav > li > a:focus,
+.navbar-default .navbar-nav > .active > a, .navbar-default .navbar-nav > .active > a:hover, .navbar-default .navbar-nav > .active > a:focus {
+    color: #2c2c2c;
+}
+
+.btn {
+    border-radius: 8px;
+    transition: background-color .15s, border-color .15s, color .15s;
+}
+
+.btn-xs, .btn-group-xs > .btn {
+    border-radius: 6px;
+}
+
+.btn-lg, .btn-group-lg > .btn {
+    border-radius: 10px;
+}
+
+.btn:focus, .btn:active:focus, .btn.active:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(51, 122, 183, .25);
+}
+
+.btn:active, .btn.active {
+    box-shadow: none;
+}
+
+.btn-default {
+    border-color: #d5d5d5;
+}
+
+.btn-default:hover, .btn-default:focus {
+    background-color: #f5f5f5;
+    border-color: #bbb;
+}
+
+.btn-primary {
+    background-color: #2c2c2c;
+    border-color: #2c2c2c;
+}
+
+.btn-primary:hover, .btn-primary:focus, .btn-primary:active, .btn-primary.active,
+.btn-primary:active:hover, .btn-primary:active:focus, .open > .dropdown-toggle.btn-primary {
+    background-color: #474747;
+    border-color: #474747;
+}
+
+.label {
+    display: inline-block;
+    padding: .25em .6em;
+    border-radius: 6px;
+    line-height: 1.2;
+}
+
+.label-success {
+    background-color: #e3f4e1;
+    color: #2b6a2b;
+}
+
+.label-warning {
+    background-color: #fbf0d4;
+    color: #7a5600;
+}
+
+.label-danger {
+    background-color: #fbe3e1;
+    color: #a12a1f;
+}
+
+.label-primary {
+    background-color: #e3eefb;
+    color: #1b4f8a;
+}
+
+.label-info {
+    background-color: #e0f2f7;
+    color: #1d5f73;
+}
+
+a.label:hover, a.label:focus {
+    color: inherit;
+    filter: brightness(.96);
+}
+
+section#products .label-default {
+    padding: .35em .8em;
+    border-radius: 999px;
+    background-color: rgba(0, 0, 0, .6);
+    color: #fff;
+    transition: background-color .15s;
+}
+
+section#products a:hover .label-default, section#products a:focus .label-default {
+    background-color: rgba(0, 0, 0, .78);
+}
+
+.well {
+    background-color: #fafafa;
+    border: 1px solid #e5e5e5;
+    border-radius: 12px;
+    box-shadow: none;
+}
+
+.alert {
+    border-radius: 10px;
+}
+
+.panel {
+    border-color: #e5e5e5;
+    border-radius: 12px;
+    box-shadow: none;
+}
+
+.panel > .panel-heading {
+    border-top-left-radius: 11px;
+    border-top-right-radius: 11px;
+}
+
+.list-group-item {
+    border-color: #e5e5e5;
+}
+
+.list-group-item:first-child {
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+}
+
+.list-group-item:last-child {
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+}
+
+.form-control {
+    border-color: #d5d5d5;
+    border-radius: 8px;
+    box-shadow: none;
+    transition: border-color .15s, box-shadow .15s;
+}
+
+.form-control:focus {
+    border-color: #66afe9;
+    box-shadow: 0 0 0 3px rgba(102, 175, 233, .25);
+}
+
+.input-sm, .input-group-sm > .form-control {
+    border-radius: 6px;
+}
+
+.input-group .form-control:first-child, .input-group-addon:first-child, .input-group-btn:first-child > .btn {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+.input-group .form-control:last-child, .input-group-addon:last-child, .input-group-btn:last-child > .btn {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+}
+
+.dropdown-menu {
+    padding: 6px;
+    border-color: #e5e5e5;
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .08), 0 2px 6px rgba(0, 0, 0, .05);
+}
+
+.dropdown-menu > li > a {
+    padding: 6px 12px;
+    border-radius: 6px;
+}
+
+.thumbnail, .img-thumbnail {
+    border-radius: 10px;
+}
+
+.table > thead > tr > th {
+    border-bottom-width: 1px;
+}
+
+.table > thead > tr > th, .table > tbody > tr > th, .table > tbody > tr > td {
+    border-color: #e5e5e5;
+}
+
+code {
+    border-radius: 4px;
+}
+
+pre {
+    border: 0;
+    border-radius: 8px;
+    background-color: #f6f8fa;
+}
+
+.tooltip-inner {
+    border-radius: 6px;
+}
+
+/* Long unbroken values such as the SHA-256 checksums on the download page wrap instead of overflowing */
+tt {
+    overflow-wrap: anywhere;
+}
+
+/* Space between input field and button in inline forms such as the newsletter subscription. Minified HTML drops the whitespace between them. */
+@media (min-width: 768px) {
+    .form-inline .form-group ~ .btn {
+        margin-left: 8px;
+    }
+}
+
+/* Changelog: one section per release with the version column pinned while scrolling through its changes */
+.page-changelog > h2 {
+    margin-bottom: 24px;
+}
+
+.page-changelog > h2 small {
+    display: block;
+    margin-top: 6px;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.page-changelog table.table,
+.page-changelog table.table > tbody {
+    display: block;
+    width: 100%;
+    /* table-responsive makes the table a scroll container, which would keep the version column from sticking */
+    overflow: visible;
+    border: 0;
+}
+
+.page-changelog table.table > tbody > tr {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 32px;
+    padding: 28px 0;
+    border-top: 1px solid #e8e8e8;
+    background: none;
+}
+
+.page-changelog table.table > tbody > tr > td {
+    display: block;
+    padding: 0;
+    border: 0;
+    background: none;
+}
+
+.page-changelog table.table > tbody > tr > td:first-child {
+    position: sticky;
+    top: 16px;
+    align-self: start;
+}
+
+.page-changelog td:first-child > p {
+    margin: 0;
+}
+
+.page-changelog td:first-child > p > br {
+    display: none;
+}
+
+.page-changelog td:first-child strong {
+    display: block;
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: -.01em;
+    line-height: 1.2;
+}
+
+.page-changelog td:first-child strong a {
+    color: #2c2c2c;
+}
+
+.page-changelog td:first-child strong a:hover,
+.page-changelog td:first-child strong a:focus {
+    color: #337ab7;
+    text-decoration: none;
+}
+
+.page-changelog td:first-child em {
+    display: block;
+    margin: 4px 0 14px;
+    font-style: normal;
+    font-size: 13px;
+    color: #888;
+}
+
+.page-changelog td:first-child .btn {
+    display: block;
+    position: relative;
+    margin: 0 0 6px;
+    padding: 5px 10px 5px 29px;
+    text-align: left;
+    white-space: normal;
+    font-size: 12px;
+    border-radius: 6px;
+}
+
+.page-changelog td:first-child .btn:before {
+    content: "\e025";
+    position: absolute;
+    top: 7px;
+    left: 10px;
+    font-family: 'Glyphicons Halflings';
+    font-size: 11px;
+    color: #888;
+}
+
+.page-changelog td:first-child .alert {
+    margin: 12px 0 0;
+    padding: 7px 10px;
+    font-size: 12px;
+    border: 0;
+    border-radius: 6px;
+}
+
+.page-changelog td:last-child ul {
+    margin: 0;
+}
+
+/* Same size as Bootstrap's small */
+.page-changelog td:last-child li {
+    font-size: 85%;
+    margin-bottom: 6px;
+    line-height: 1.55;
+}
+
+/* Labels share one width and wrapped lines align with the description rather than the label */
+.page-changelog td:last-child li:has(> .label:first-child) {
+    padding-left: 80px;
+    text-indent: -80px;
+}
+
+.page-changelog td:last-child li > .label:first-child {
+    width: 72px;
+    margin-right: 4px;
+    text-indent: 0;
+    text-align: center;
+    vertical-align: 1px;
+    border-radius: 999px;
+}
+
+/* Ticket references including their parentheses, wrapped as <span class="ticket">(<a>#1234</a>)</span> */
+.page-changelog .ticket {
+    font-size: 12px;
+    color: #999;
+}
+
+.page-changelog .ticket a {
+    color: inherit;
+}
+
+.page-changelog .ticket a:hover,
+.page-changelog .ticket a:focus {
+    color: #337ab7;
+}
+
+/* Badge for the most recent release at the top */
+.page-changelog table.table > tbody > tr:first-child > td:first-child strong:after {
+    content: "Latest";
+    display: inline-block;
+    margin-left: 8px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: #2c2c2c;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0;
+    vertical-align: 5px;
+}
+
+/* Older releases are hidden until expanded */
+.page-changelog table.changelog-folded > tbody > tr.changelog-older {
+    display: none !important;
+}
+
+/* Kept in the layout with collapsed content where supported so find in page can reveal them */
+.page-changelog table.changelog-folded > tbody > tr.changelog-older[hidden="until-found"] {
+    display: grid !important;
+    padding: 0;
+    border: 0;
+}
+
+.changelog-toggle {
+    display: block;
+    margin: 8px auto 40px;
+    padding: 6px 14px;
+    border: 1px solid #ddd;
+    border-radius: 999px;
+    background: #fff;
+    color: #555;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.changelog-toggle:after {
+    content: "\e114";
+    margin-left: 6px;
+    font-family: 'Glyphicons Halflings';
+    font-size: 10px;
+    color: #999;
+}
+
+.changelog-toggle[aria-expanded="true"]:after {
+    content: "\e113";
+}
+
+.changelog-toggle:hover,
+.changelog-toggle:focus {
+    border-color: #bbb;
+    color: #2c2c2c;
+}
+
+@media (max-width: 767px) {
+    .page-changelog table.table > tbody > tr {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+        padding: 22px 0;
+    }
+
+    .page-changelog table.table > tbody > tr > td:first-child {
+        position: static;
     }
 }
