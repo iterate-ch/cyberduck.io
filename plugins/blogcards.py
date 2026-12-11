@@ -4,7 +4,9 @@ Sets on every article:
 - `thumbnail`: the `Image:` metadata if present, else the first content image
   that is not a small icon (width or height attribute below MIN_SIZE px).
 - `reading_time`: estimated minutes to read, at least 1.
+- `lede`: the summary, unless the content already starts with it.
 """
+import html
 import math
 import re
 
@@ -44,8 +46,11 @@ def annotate(generator):
     for article in generator.articles:
         content = article.content
         article.thumbnail = getattr(article, 'image', None) or first_image(content)
-        words = len(TAG.sub(' ', content).split())
-        article.reading_time = max(1, math.ceil(words / WORDS_PER_MINUTE))
+        text = ' '.join(html.unescape(TAG.sub(' ', content)).split())
+        article.reading_time = max(1, math.ceil(len(text.split()) / WORDS_PER_MINUTE))
+        summary = ' '.join(html.unescape(TAG.sub(' ', getattr(article, 'summary', '') or '')).split())
+        # Show the summary as lede only if the post does not already open with it
+        article.lede = summary if summary and not text.startswith(summary[:60]) else None
 
 
 def register():
