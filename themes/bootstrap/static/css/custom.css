@@ -591,3 +591,229 @@ pre {
 .tooltip-inner {
     border-radius: 6px;
 }
+
+/* Long unbroken values such as the SHA-256 checksums on the download page wrap instead of overflowing */
+tt {
+    overflow-wrap: anywhere;
+}
+
+/* Space between input field and button in inline forms such as the newsletter subscription. Minified HTML drops the whitespace between them. */
+@media (min-width: 768px) {
+    .form-inline .form-group ~ .btn {
+        margin-left: 8px;
+    }
+}
+
+/* Changelog: one section per release with the version column pinned while scrolling through its changes */
+.page-changelog > h2 {
+    margin-bottom: 24px;
+}
+
+.page-changelog > h2 small {
+    display: block;
+    margin-top: 6px;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.page-changelog table.table,
+.page-changelog table.table > tbody {
+    display: block;
+    width: 100%;
+    /* table-responsive makes the table a scroll container, which would keep the version column from sticking */
+    overflow: visible;
+    border: 0;
+}
+
+.page-changelog table.table > tbody > tr {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 32px;
+    padding: 28px 0;
+    border-top: 1px solid #e8e8e8;
+    background: none;
+}
+
+.page-changelog table.table > tbody > tr > td {
+    display: block;
+    padding: 0;
+    border: 0;
+    background: none;
+}
+
+.page-changelog table.table > tbody > tr > td:first-child {
+    position: sticky;
+    top: 16px;
+    align-self: start;
+}
+
+.page-changelog td:first-child > p {
+    margin: 0;
+}
+
+.page-changelog td:first-child > p > br {
+    display: none;
+}
+
+.page-changelog td:first-child strong {
+    display: block;
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: -.01em;
+    line-height: 1.2;
+}
+
+.page-changelog td:first-child strong a {
+    color: #2c2c2c;
+}
+
+.page-changelog td:first-child strong a:hover,
+.page-changelog td:first-child strong a:focus {
+    color: #337ab7;
+    text-decoration: none;
+}
+
+.page-changelog td:first-child em {
+    display: block;
+    margin: 4px 0 14px;
+    font-style: normal;
+    font-size: 13px;
+    color: #888;
+}
+
+.page-changelog td:first-child .btn {
+    display: block;
+    position: relative;
+    margin: 0 0 6px;
+    padding: 5px 10px 5px 29px;
+    text-align: left;
+    white-space: normal;
+    font-size: 12px;
+    border-radius: 6px;
+}
+
+.page-changelog td:first-child .btn:before {
+    content: "\e025";
+    position: absolute;
+    top: 7px;
+    left: 10px;
+    font-family: 'Glyphicons Halflings';
+    font-size: 11px;
+    color: #888;
+}
+
+.page-changelog td:first-child .alert {
+    margin: 12px 0 0;
+    padding: 7px 10px;
+    font-size: 12px;
+    border: 0;
+    border-radius: 6px;
+}
+
+.page-changelog td:last-child ul {
+    margin: 0;
+}
+
+.page-changelog td:last-child li {
+    margin-bottom: 6px;
+    line-height: 1.55;
+}
+
+/* Labels share one width and wrapped lines align with the description rather than the label */
+.page-changelog td:last-child li:has(> .label:first-child) {
+    padding-left: 80px;
+    text-indent: -80px;
+}
+
+.page-changelog td:last-child li > .label:first-child {
+    width: 72px;
+    margin-right: 4px;
+    text-indent: 0;
+    text-align: center;
+    vertical-align: 1px;
+    border-radius: 999px;
+}
+
+/* Ticket references including their parentheses, wrapped as <span class="ticket">(<a>#1234</a>)</span> */
+.page-changelog .ticket {
+    font-size: 12px;
+    color: #999;
+}
+
+.page-changelog .ticket a {
+    color: inherit;
+}
+
+.page-changelog .ticket a:hover,
+.page-changelog .ticket a:focus {
+    color: #337ab7;
+}
+
+/* Badge for the most recent release at the top */
+.page-changelog table.table > tbody > tr:first-child > td:first-child strong:after {
+    content: "Latest";
+    display: inline-block;
+    margin-left: 8px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: #2c2c2c;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0;
+    vertical-align: 5px;
+}
+
+/* Older releases are hidden until expanded */
+.page-changelog table.changelog-folded > tbody > tr.changelog-older {
+    display: none !important;
+}
+
+/* Kept in the layout with collapsed content where supported so find in page can reveal them */
+.page-changelog table.changelog-folded > tbody > tr.changelog-older[hidden="until-found"] {
+    display: grid !important;
+    padding: 0;
+    border: 0;
+}
+
+.changelog-toggle {
+    display: block;
+    margin: 8px auto 40px;
+    padding: 6px 14px;
+    border: 1px solid #ddd;
+    border-radius: 999px;
+    background: #fff;
+    color: #555;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.changelog-toggle:after {
+    content: "\e114";
+    margin-left: 6px;
+    font-family: 'Glyphicons Halflings';
+    font-size: 10px;
+    color: #999;
+}
+
+.changelog-toggle[aria-expanded="true"]:after {
+    content: "\e113";
+}
+
+.changelog-toggle:hover,
+.changelog-toggle:focus {
+    border-color: #bbb;
+    color: #2c2c2c;
+}
+
+@media (max-width: 767px) {
+    .page-changelog table.table > tbody > tr {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+        padding: 22px 0;
+    }
+
+    .page-changelog table.table > tbody > tr > td:first-child {
+        position: static;
+    }
+}
