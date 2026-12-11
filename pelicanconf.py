@@ -46,7 +46,9 @@ ARTICLE_URL = 'blog/{date:%Y}/{date:%m}/{date:%d}/{slug}/'
 ARTICLE_SAVE_AS = 'blog/{date:%Y}/{date:%m}/{date:%d}/{slug}/index.html'
 BLOG_URL = 'blog/'
 BLOG_SAVE_AS = 'blog/index.html'
-PAGINATED_TEMPLATES = {'blog': 5, 'category': 5}
+YEAR_ARCHIVE_URL = 'blog/{date:%Y}/'
+YEAR_ARCHIVE_SAVE_AS = 'blog/{date:%Y}/index.html'
+PAGINATED_TEMPLATES = {'blog': 10, 'category': 9}
 PAGINATION_PATTERNS = (
     (1, '{url}', '{save_as}'),
     (2, '{base_name}/page/{number}/', '{base_name}/page/{number}/index.html'),
@@ -96,6 +98,7 @@ PLUGIN_PATHS = ['plugins']
 
 PLUGINS = [
     'multicat',
+    'blogcards',
     'minify'
 ]
 

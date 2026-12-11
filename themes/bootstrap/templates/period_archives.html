@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% import 'include/blog-cards.html' as cards with context %}
+
+{% block head %}
+    {{ super() }}
+    <link rel="alternate" type="application/atom+xml" title="Cyberduck Blog (Atom)" href="https://blog.cyberduck.io/feed/atom/">
+    <link rel="alternate" type="application/rss+xml" title="Cyberduck Blog (RSS)" href="https://blog.cyberduck.io/feed/">
+    <title>Blog &ndash; {{ period | reverse | join(' ') }}</title>
+{% endblock %}
+
+{% block headerclass %}default{% endblock %}
+
+{% block banner %}
+{% endblock %}
+
+{% block lang %}
+{% endblock %}
+
+{% block content %}
+    {{ cards.styles() }}
+    <div class="container">
+        <div class="blog-header">
+            <div>
+                <h1>{{ period | reverse | join(' ') }}</h1>
+                <p>{{ dates|length }} post{% if dates|length != 1 %}s{% endif %}</p>
+            </div>
+            {{ cards.filters(categories) }}
+        </div>
+
+        {{ cards.grid(dates) }}
+
+        <div class="blog-footer">
+            <span></span>
+            {{ cards.archive(period_archives, period[0]) }}
+        </div>
+    </div>
+{% endblock %}
