@@ -1,10 +1,11 @@
 {% extends "base.html" %}
+{% import 'include/blog-cards.html' as cards with context %}
 
 {% block head %}
     {{ super() }}
     <link rel="alternate" type="application/atom+xml" title="Cyberduck Blog (Atom)" href="https://blog.cyberduck.io/feed/atom/">
     <link rel="alternate" type="application/rss+xml" title="Cyberduck Blog (RSS)" href="https://blog.cyberduck.io/feed/">
-    <title>Blog</title>
+    <title>Blog{% if articles_page.number > 1 %} &ndash; Page {{ articles_page.number }}{% endif %}</title>
 {% endblock %}
 
 {% block headerclass %}default{% endblock %}
@@ -16,36 +17,21 @@
 {% endblock %}
 
 {% block content %}
-    {% include 'include/blog.html' %}
+    {{ cards.styles() }}
     <div class="container">
-        <h1>Blog <small>Updates, tips and behind-the-scenes from the team</small></h1>
-        {% for article in articles_page.object_list %}
-        <div class="blog-entry">
-            <h2><a href="{{ article.url|bloghost }}">{{ article.title }}</a></h2>
-            <p class="text-muted">
-                <time datetime="{{ article.date.isoformat() }}">{{ article.date.strftime('%B %d, %Y') }}</time>
-                {% if article.author %} &middot; {{ article.author }}{% endif %}
-                {% if article.category %} &middot; Posted in {% for c in article.all_categories %}<a href="{{ c.url|bloghost }}">{{ c }}</a>{% if not loop.last %}, {% endif %}{% endfor %}{% endif %}
-            </p>
-            <div class="blog-article">
-                {{ article.content }}
+        <div class="blog-header">
+            <div>
+                <h1>Blog</h1>
+                <p>Updates, tips and behind-the-scenes from the team</p>
             </div>
-            {% if not loop.last %}<hr>{% endif %}
+            {{ cards.filters(categories) }}
         </div>
-        {% endfor %}
 
-        {% if articles_paginator.num_pages > 1 %}
-        <nav>
-            <ul class="pager">
-                {% if articles_page.has_previous() %}
-                <li class="previous"><a href="{{ articles_previous_page.url|bloghost }}">&larr; Newer posts</a></li>
-                {% endif %}
-                <li class="text-muted">Page {{ articles_page.number }} of {{ articles_paginator.num_pages }}</li>
-                {% if articles_page.has_next() %}
-                <li class="next"><a href="{{ articles_next_page.url|bloghost }}">Older posts &rarr;</a></li>
-                {% endif %}
-            </ul>
-        </nav>
-        {% endif %}
+        {{ cards.grid(articles_page.object_list, feature_first=not articles_page.has_previous()) }}
+
+        <div class="blog-footer">
+            {{ cards.pagination(articles_page, articles_paginator) }}
+            {{ cards.archive(period_archives) }}
+        </div>
     </div>
 {% endblock %}

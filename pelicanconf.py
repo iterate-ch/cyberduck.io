@@ -41,12 +41,20 @@ def bloghost(url):
     return '/' + (url[len('blog/'):] if url.startswith('blog/') else '' if url == 'blog' else url)
 
 
-JINJA_FILTERS = {'bloghost': bloghost}
+def bloglocal(url):
+    return '/' + url.lstrip('/')
+
+
+# Local development serves the whole output directory, so blog links keep the /blog prefix.
+# publishconf.py switches to bloghost for the blog vhost.
+JINJA_FILTERS = {'bloghost': bloglocal}
 ARTICLE_URL = 'blog/{date:%Y}/{date:%m}/{date:%d}/{slug}/'
 ARTICLE_SAVE_AS = 'blog/{date:%Y}/{date:%m}/{date:%d}/{slug}/index.html'
 BLOG_URL = 'blog/'
 BLOG_SAVE_AS = 'blog/index.html'
-PAGINATED_TEMPLATES = {'blog': 5, 'category': 5}
+YEAR_ARCHIVE_URL = 'blog/{date:%Y}/'
+YEAR_ARCHIVE_SAVE_AS = 'blog/{date:%Y}/index.html'
+PAGINATED_TEMPLATES = {'blog': 10, 'category': 9}
 PAGINATION_PATTERNS = (
     (1, '{url}', '{save_as}'),
     (2, '{base_name}/page/{number}/', '{base_name}/page/{number}/index.html'),
@@ -96,6 +104,7 @@ PLUGIN_PATHS = ['plugins']
 
 PLUGINS = [
     'multicat',
+    'blogcards',
     'minify'
 ]
 
