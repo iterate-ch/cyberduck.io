@@ -714,7 +714,9 @@ tt {
     margin: 0;
 }
 
+/* Same size as Bootstrap's small */
 .page-changelog td:last-child li {
+    font-size: 85%;
     margin-bottom: 6px;
     line-height: 1.55;
 }
