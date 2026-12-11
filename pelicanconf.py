@@ -41,7 +41,13 @@ def bloghost(url):
     return '/' + (url[len('blog/'):] if url.startswith('blog/') else '' if url == 'blog' else url)
 
 
-JINJA_FILTERS = {'bloghost': bloghost}
+def bloglocal(url):
+    return '/' + url.lstrip('/')
+
+
+# Local development serves the whole output directory, so blog links keep the /blog prefix.
+# publishconf.py switches to bloghost for the blog vhost.
+JINJA_FILTERS = {'bloghost': bloglocal}
 ARTICLE_URL = 'blog/{date:%Y}/{date:%m}/{date:%d}/{slug}/'
 ARTICLE_SAVE_AS = 'blog/{date:%Y}/{date:%m}/{date:%d}/{slug}/index.html'
 BLOG_URL = 'blog/'

@@ -13,6 +13,9 @@ from pelicanconf import *
 SITEURL = 'https://cyberduck.io'
 RELATIVE_URLS = False
 
+# The blog is served from its own vhost (docroot output/blog)
+JINJA_FILTERS = {'bloghost': bloghost}
+
 # Preserve the feed URLs of the WordPress blog (blog.cyberduck.io/feed/, /feed/atom/, /feed/rss/)
 FEED_ALL_RSS = 'blog/feed/index.xml'
 FEED_ALL_ATOM = 'blog/feed/atom/index.xml'
