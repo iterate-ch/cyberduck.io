@@ -605,17 +605,6 @@ tt {
 }
 
 /* Changelog: one section per release with the version column pinned while scrolling through its changes */
-.page-changelog > h2 {
-    margin-bottom: 24px;
-}
-
-.page-changelog > h2 small {
-    display: block;
-    margin-top: 6px;
-    font-size: 15px;
-    line-height: 1.5;
-}
-
 .page-changelog table.table,
 .page-changelog table.table > tbody {
     display: block;
