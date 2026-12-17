@@ -38,6 +38,14 @@ Measured with JMH on Java 25 on Apple Silicon. Average time per call in nanoseco
 
 Calls that return objects still spend most of their time creating Java proxies and in the autorelease pool, so the gain is smaller there. Simple calls with primitive arguments and results are now more than 20 times faster.
 
+## Full coverage of Foundation and AppKit
+
+Faster calls are one half of the work. The other half is which classes can be called at all. Until now, every Cocoa class used from Java had to be declared by hand as a Java interface, and Rococoa itself only shipped mappings for a small selection of Foundation and AppKit classes. Anything else, a new API in a recent macOS release or a method not yet declared, first had to be written down with the matching Objective-C signature. Complete coverage of both frameworks has been an [open issue](https://github.com/iterate-ch/rococoa/issues/4) since 2015.
+
+With [rococoa#119](https://github.com/iterate-ch/rococoa/pull/119), the mappings are generated from the headers of the macOS SDK. A new generator parses the Foundation and AppKit headers with libclang from Xcode and writes all classes, protocols, categories, enumerations, constants and functions as Java sources into the new modules `rococoa-foundation` and `rococoa-appkit`. That is more than 1,300 Java types, with method signatures exactly as declared in the headers, availability documented with `@since` and deprecated API marked with `@Deprecated`. When a new SDK ships with Xcode, running the generator again picks up the new API.
+
+A test checks the generated mappings against the Objective-C runtime: all functions, constants and enumerations resolve, every class can be wrapped, and more than 13,000 selectors are implemented by the class or a subclass. The hand-written mappings are removed, and conveniences not declared in the headers are left to applications, which extend the generated interfaces.
+
 ## Coming to Cyberduck and Mountain Duck
 
 Rococoa 0.11.0 is integrated in Cyberduck with [cyberduck#18912](https://github.com/iterate-ch/cyberduck/pull/18912) for the macOS application and the [command line interface](https://duck.sh/). This requires bundling Java 25 as the runtime. As both apps call into Cocoa all the time, browsing large folders and updating the user interface during transfers will benefit. Mountain Duck will follow with the same changes.
