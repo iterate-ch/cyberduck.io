@@ -16,6 +16,261 @@
 <table class="table table-responsive table-striped">
     <tr>
         <td>
+            <p><strong><a href="https://trac.cyberduck.io/milestone/9.7.0">9.7.0</a></strong>
+                <em>17 Dec 2026</em><br/>
+                <a class="btn btn-default btn-xs" href="https://update.cyberduck.io/Cyberduck-9.7.0.46636.zip"
+                   rel="tooltip" data-placement="bottom" title="sha256:d5b96898ebf50c742168805825f865c89b890bb3195dcec7e38c9e5538b3341d">
+                    Download (Mac)
+                </a>
+                <a class="btn btn-default btn-xs" href="https://update.cyberduck.io/Cyberduck-9.7.0.46636.pkg"
+                   rel="tooltip" data-placement="bottom" title="sha256:61cc06f4cefc3e6df01ae8fe15427f8392a7780a936c6c252a3e75360ead18ca">
+                    Download Installer Package (Mac)
+                </a>
+                <a class="btn btn-default btn-xs"
+                   href="https://update.cyberduck.io/windows/Cyberduck-Installer-9.7.0.46636.exe"
+                   rel="tooltip" data-placement="bottom" title="sha256:0d9dc9e9f45111f616f500d168adda9e1bfffe7db42d1a4b055bfe770acd4781">
+                    Download Installer (Windows)
+                </a>
+                <a class="btn btn-default btn-xs"
+                   href="https://update.cyberduck.io/windows/Cyberduck-Installer-9.7.0.46636.msi"
+                   rel="tooltip" data-placement="bottom" title="sha256:4f1fb675fec20594c7c5ac91069456d77f4ed918ca2597c0aa035bff7a106ba7">
+                    Download MSI Package (Windows)
+                </a>
+            </p>
+            <div class="alert alert-success">macOS 11 or later required.</div>
+        </td>
+
+        <td>
+            <ul class="list-unstyled">
+                <li><span class="label label-success">Feature</span> Support authentication with client certificate from PKCS#11
+                    hardware token (WebDAV, FTP-SSL)
+                </li>
+                <li><span class="label label-success">Feature</span> Support public key authentication with key from PKCS#11
+                    hardware token (SFTP) <span class="ticket">(<a target="_blank" href="https://trac.cyberduck.io/ticket/8401">#8401</a>)</span>
+                </li>
+                <li><span class="label label-success">Feature</span> Support public key authentication with FIDO/U2F security key
+                    including Touch ID (SFTP) <span class="ticket">(<a target="_blank" href="https://trac.cyberduck.io/ticket/14732">#14732</a>)</span>
+                </li>
+                <li><span class="label label-success">Feature</span> Support chunked file upload (Nextcloud) <span class="ticket">(<a target="_blank"
+                                                                                                                 href="https://trac.cyberduck.io/ticket/10925">#10925</a>)</span>
+                </li>
+                <li><span class="label label-success">Feature</span> Support GSSAPI/Kerberos authentication (SFTP) <span class="ticket">(<a
+                        target="_blank" href="https://trac.cyberduck.io/ticket/12082">#12082</a>)</span>
+                </li>
+                <li><span class="label label-success">Feature</span> Expand tokens in HostName and ProxyCommand from ssh_config
+                    (SFTP) <span class="ticket">(<a target="_blank" href="https://trac.cyberduck.io/ticket/9821">#9821</a>)</span>
+                </li>
+                <li><span class="label label-success">Feature</span> Support post-quantum hybrid key exchange <code>mlkem768x25519-sha256</code>
+                    (SFTP)
+                </li>
+                <li><span class="label label-success">Feature</span> Recursive delete of folders with SITE RMDIR (FTP) <span class="ticket">(<a
+                        target="_blank" href="https://trac.cyberduck.io/ticket/18747">#18747</a>)</span>
+                </li>
+                <li><span class="label label-success">Feature</span> Replace pairing keys with OAuth authentication (Files.com) <span class="ticket">(<a
+                        target="_blank" href="https://trac.cyberduck.io/ticket/18612">#18612</a>)</span>
+                </li>
+                <li><span class="label label-success">Feature</span> Use SSE-KMS key from default bucket encryption configuration
+                    (S3) <span class="ticket">(<a target="_blank" href="https://trac.cyberduck.io/ticket/11583">#11583</a>)</span>
+                </li>
+                <li><span class="label label-success">Feature</span> Start transferring files while folders are still being listed <span class="ticket">(<a
+                        target="_blank" href="https://trac.cyberduck.io/ticket/11614">#11614</a>)</span>
+                </li>
+                <li><span class="label label-success">Feature</span> Add text view to edit notes for bookmarks <span class="ticket">(<a target="_blank"
+                                                                                                                   href="https://trac.cyberduck.io/ticket/18388">#18388</a>)</span>
+                </li>
+                <li><span class="label label-success">Feature</span> Drag files to other applications such as Mail (macOS) <span class="ticket">(<a
+                        target="_blank" href="https://trac.cyberduck.io/ticket/10985">#10985</a>)</span>
+                </li>
+                <li><span class="label label-success">Feature</span> Support resuming uploads (SMB)
+                </li>
+                <li><span class="label label-success">Feature</span> Support resuming uploads with partial update using PATCH
+                    (SabreDAV) <span class="ticket">(<a target="_blank" href="https://trac.cyberduck.io/ticket/13652">#13652</a>)</span>
+                </li>
+                <li><span class="label label-success">Feature</span> Only send <code>Expect: 100-continue</code> for uploads of at least 1 MiB (S3, WebDAV) <span class="ticket">(<a target="_blank" href="https://trac.cyberduck.io/ticket/18923">#18923</a>)</span>
+                </li>
+                <li><span class="label label-success">Feature</span> Support services with one container per user in a shared
+                    account (OpenStack Swift)
+                </li>
+                <li><span class="label label-success">Feature</span> Provide username as login hint for OAuth authorization
+                    (OneDrive, SharePoint) <span class="ticket">(<a target="_blank" href="https://trac.cyberduck.io/ticket/18662">#18662</a>)</span>
+                </li>
+                <li><span class="label label-success">Feature</span> Set modification date in upload session (OneDrive) <span class="ticket">(<a
+                        target="_blank" href="https://trac.cyberduck.io/ticket/17409">#17409</a>)</span>
+                </li>
+                <li><span class="label label-success">Feature</span> Remove support for Joyent Triton Object Storage (Manta) <span class="ticket">(<a
+                        target="_blank" href="https://trac.cyberduck.io/ticket/18821">#18821</a>)</span>
+                </li>
+                <li><span class="label label-success">Feature</span> Remove support for discontinued hubiC (OVH)
+                </li>
+                <li><span class="label label-success">Feature</span> Replace Bonjour with native DNS-SD service discovery (Windows)
+                    <span class="ticket">(<a target="_blank" href="https://trac.cyberduck.io/ticket/15762">#15762</a>)</span>
+                </li>
+                <li><span class="label label-warning">Bugfix</span> Editing a remote file starts VS Code without showing a window
+                    (Windows) <span class="ticket">(<a target="_blank" href="https://trac.cyberduck.io/ticket/18711">#18711</a>)</span>
+                </li>
+                <li><span class="label label-warning">Bugfix</span> Crash on launch when shell returns invalid icon handle (Windows)
+                    <span class="ticket">(<a target="_blank" href="https://trac.cyberduck.io/ticket/17764">#17764</a>)</span>
+                </li>
+                <li><span class="label label-warning">Bugfix</span> Additional browser window opened after OAuth login (Windows) <span class="ticket">(<a
+                        target="_blank" href="https://trac.cyberduck.io/ticket/18841">#18841</a>)</span>
+                </li>
+                <li><span class="label label-warning">Bugfix</span> Selection in browser is cleared after dragging files to Finder
+                    (macOS) <span class="ticket">(<a target="_blank" href="https://trac.cyberduck.io/ticket/18569">#18569</a>)</span>
+                </li>
+                <li><span class="label label-warning">Bugfix</span> Dragging a file includes files previously copied or cut (macOS)
+                    <span class="ticket">(<a target="_blank" href="https://trac.cyberduck.io/ticket/9726">#9726</a>)</span>
+                </li>
+                <li><span class="label label-warning">Bugfix</span> Overlapping columns in browser window (macOS) <span class="ticket">(<a
+                        target="_blank" href="https://trac.cyberduck.io/ticket/16922">#16922</a>)</span>
+                </li>
+                <li><span class="label label-warning">Bugfix</span> Filename column can be hidden and column header menu out of sync
+                    (macOS) <span class="ticket">(<a target="_blank" href="https://trac.cyberduck.io/ticket/18902">#18902</a>)</span>
+                </li>
+                <li><span class="label label-warning">Bugfix</span> Uploads with drag and drop or File → Upload do nothing when transfer list exceeds limit (macOS) <span class="ticket">(<a target="_blank" href="https://trac.cyberduck.io/ticket/18785">#18785</a>)</span>
+                </li>
+                <li><span class="label label-warning">Bugfix</span> Unable to make changes to shared folders and files (Google
+                    Drive) <span class="ticket">(<a target="_blank" href="https://trac.cyberduck.io/ticket/17421">#17421</a>)</span>
+                </li>
+                <li><span class="label label-warning">Bugfix</span> No scroll bar appears after expanding a folder <span class="ticket">(<a
+                        target="_blank" href="https://trac.cyberduck.io/ticket/13677">#13677</a>)</span>
+                </li>
+                <li><span class="label label-warning">Bugfix</span> Bonjour menu not updated for discovered services <span class="ticket">(<a
+                        target="_blank" href="https://trac.cyberduck.io/ticket/18894">#18894</a>)</span>
+                </li>
+                <li><span class="label label-warning">Bugfix</span> Fails to launch OAuth URL (CLI, Windows) <span class="ticket">(<a target="_blank"
+                                                                                                                 href="https://trac.cyberduck.io/ticket/18737">#18737</a>)</span>
+                </li>
+                <li><span class="label label-warning">Bugfix</span> Cleanup of previous versions deletes versions of other files
+                    with same name prefix <span class="ticket">(<a target="_blank" href="https://trac.cyberduck.io/ticket/18832">#18832</a>)</span>
+                </li>
+                <li><span class="label label-warning">Bugfix</span> Previous versions are never deleted when uploading with versioning enabled <span class="ticket">(<a target="_blank" href="https://trac.cyberduck.io/ticket/18937">#18937</a>)</span>
+                </li>
+                <li><span class="label label-warning">Bugfix</span> Upload with temporary filename and versioning fails for existing file <span class="ticket">(<a target="_blank" href="https://trac.cyberduck.io/ticket/18938">#18938</a>)</span>
+                </li>
+                <li><span class="label label-warning">Bugfix</span> Encrypted filenames appear in directory listing with more than
+                    one page (Cryptomator) <span class="ticket">(<a target="_blank" href="https://trac.cyberduck.io/ticket/15118">#15118</a>)</span>
+                </li>
+                <li><span class="label label-warning">Bugfix</span> Renaming vault decrypts all files prior to rename (Cryptomator)
+                    <span class="ticket">(<a target="_blank" href="https://trac.cyberduck.io/ticket/10131">#10131</a>)</span>
+                </li>
+                <li><span class="label label-warning">Bugfix</span> Unable to delete directory created by aborted upload
+                    (Cryptomator) <span class="ticket">(<a target="_blank" href="https://trac.cyberduck.io/ticket/17262">#17262</a>)</span>
+                </li>
+                <li><span class="label label-warning">Bugfix</span> Omit progress bar when output is redirected (CLI) <span class="ticket">(<a
+                        target="_blank" href="https://trac.cyberduck.io/ticket/10613">#10613</a>)</span>
+                </li>
+                <li><span class="label label-warning">Bugfix</span> Resolve wildcard matches before deleting with --delete (CLI)
+                </li>
+                <li><span class="label label-warning">Bugfix</span> Crash when opening customize toolbar sheet (macOS) <span class="ticket">(<a
+                        target="_blank" href="https://trac.cyberduck.io/ticket/18811">#18811</a>)</span>
+                </li>
+                <li><span class="label label-warning">Bugfix</span> Crash in Copy URL menu with file and folder selected (macOS) <span class="ticket">(<a
+                        target="_blank" href="https://trac.cyberduck.io/ticket/15588">#15588</a>)</span>
+                </li>
+                <li><span class="label label-warning">Bugfix</span> Crash opening Quick Look after preview window was closed (macOS)
+                </li>
+                <li><span class="label label-warning">Bugfix</span> Open URL and Copy URL menu hangs with many files selected <span class="ticket">(<a
+                        target="_blank" href="https://trac.cyberduck.io/ticket/15506">#15506</a>)</span>
+                </li>
+                <li><span class="label label-warning">Bugfix</span> Copy URL and Open URL menus only show None (macOS) <span class="ticket">(<a
+                        target="_blank" href="https://trac.cyberduck.io/ticket/18863">#18863</a>)</span>
+                </li>
+                <li><span class="label label-warning">Bugfix</span> Native memory growth (macOS) <span class="ticket">(<a target="_blank"
+                                                                                                     href="https://trac.cyberduck.io/ticket/18804">#18804</a>)</span>
+                </li>
+                <li><span class="label label-warning">Bugfix</span> Proxy auto configuration file from plain HTTP location fails to
+                    load (macOS)
+                </li>
+                <li><span class="label label-warning">Bugfix</span> Delayed shutdown when quitting application <span class="ticket">(<a target="_blank"
+                                                                                                                   href="https://trac.cyberduck.io/ticket/16458">#16458</a>)</span>
+                </li>
+                <li><span class="label label-warning">Bugfix</span> Opening the bookmark window is slow <span class="ticket">(<a target="_blank"
+                                                                                                            href="https://trac.cyberduck.io/ticket/18382">#18382</a>)</span>
+                </li>
+                <li><span class="label label-warning">Bugfix</span> Preferences window not resized to content of selected tab on
+                    open (macOS) <span class="ticket">(<a target="_blank" href="https://trac.cyberduck.io/ticket/18767">#18767</a>)</span>
+                </li>
+                <li><span class="label label-warning">Bugfix</span> Username and password fields disabled after changing protocol
+                    from bookmark with anonymous login <span class="ticket">(<a target="_blank" href="https://trac.cyberduck.io/ticket/18723">#18723</a>)</span>
+                </li>
+                <li><span class="label label-warning">Bugfix</span> Access to private key selected in bookmark lost after relaunch
+                    (SFTP, Mac App Store)
+                </li>
+                <li><span class="label label-warning">Bugfix</span> CloudFront distribution not found for S3 origin with regional
+                    endpoint (S3) <span class="ticket">(<a target="_blank" href="https://trac.cyberduck.io/ticket/18808">#18808</a>)</span>
+                </li>
+                <li><span class="label label-warning">Bugfix</span> Metadata exceeding size limits of protocol fails upload (S3,
+                    Azure, Google Drive, Google Storage, OpenStack Swift, Backblaze B2)
+                </li>
+                <li><span class="label label-warning">Bugfix</span> Additional metadata request after every upload overwriting a file (WebDAV, Google Drive, Nextcloud, ownCloud) <span class="ticket">(<a target="_blank" href="https://trac.cyberduck.io/ticket/18916">#18916</a>)</span>
+                </li>
+                <li><span class="label label-warning">Bugfix</span> Read fails for file truncated on server while previous size is cached <span class="ticket">(<a target="_blank" href="https://trac.cyberduck.io/ticket/18921">#18921</a>)</span>
+                </li>
+                <li><span class="label label-warning">Bugfix</span> Option with path value in ssh_config is ignored when path
+                    contains escaped spaces (SFTP) <span class="ticket">(<a target="_blank" href="https://trac.cyberduck.io/ticket/17372">#17372</a>)</span>
+                </li>
+                <li><span class="label label-warning">Bugfix</span> Fails without offering all keyboard-interactive prompts (SFTP) <span class="ticket">(<a
+                        target="_blank" href="https://trac.cyberduck.io/ticket/17511">#17511</a>)</span>
+                </li>
+                <li><span class="label label-warning">Bugfix</span> Refuses to connect with partial success of public key
+                    authentication (SFTP) <span class="ticket">(<a target="_blank" href="https://trac.cyberduck.io/ticket/15156">#15156</a>)</span>
+                </li>
+                <li><span class="label label-warning">Bugfix</span> Prompt again for private key passphrase when decryption fails
+                    (SFTP) <span class="ticket">(<a target="_blank" href="https://trac.cyberduck.io/ticket/17446">#17446</a>)</span>
+                </li>
+                <li><span class="label label-warning">Bugfix</span> Connection fails with "Application disconnected" when heartbeat
+                    is sent before authentication completes (SFTP) <span class="ticket">(<a target="_blank"
+                                                                       href="https://trac.cyberduck.io/ticket/18700">#18700</a>)</span>
+                </li>
+                <li><span class="label label-warning">Bugfix</span> Failure setting timestamp on a directory disables setting
+                    timestamps on files (FTP) <span class="ticket">(<a target="_blank" href="https://trac.cyberduck.io/ticket/18760">#18760</a>)</span>
+                </li>
+                <li><span class="label label-warning">Bugfix</span> Failed data connection waits for timeout of control connection
+                    (FTP)
+                </li>
+                <li><span class="label label-warning">Bugfix</span> Unable to transfer folder with trailing whitespace in filename
+                    (FTP) <span class="ticket">(<a target="_blank" href="https://trac.cyberduck.io/ticket/11266">#11266</a>)</span>
+                </li>
+                <li><span class="label label-warning">Bugfix</span> Stale connection after network change is neither retried nor
+                    closed (SMB) <span class="ticket">(<a target="_blank" href="https://trac.cyberduck.io/ticket/18751">#18751</a>)</span>
+                </li>
+                <li><span class="label label-warning">Bugfix</span> Retried upload fails with STATUS_OBJECT_NAME_COLLISION (SMB) <span class="ticket">(<a
+                        target="_blank" href="https://trac.cyberduck.io/ticket/18750">#18750</a>)</span>
+                </li>
+                <li><span class="label label-warning">Bugfix</span> Directory listing fails or is stale with directory leases in
+                    Samba 4.22 and later (SMB)
+                </li>
+                <li><span class="label label-warning">Bugfix</span> Current version listed in versions but download fails
+                    (Nextcloud) <span class="ticket">(<a target="_blank" href="https://trac.cyberduck.io/ticket/18758">#18758</a>)</span>
+                </li>
+                <li><span class="label label-warning">Bugfix</span> Versions not found when logging in with email address
+                    (Nextcloud) <span class="ticket">(<a target="_blank" href="https://trac.cyberduck.io/ticket/18763">#18763</a>)</span>
+                </li>
+                <li><span class="label label-warning">Bugfix</span> File locking not detected (ownCloud Infinite Scale, OpenCloud) <span class="ticket">(<a
+                        target="_blank" href="https://trac.cyberduck.io/ticket/18639">#18639</a>)</span>
+                </li>
+                <li><span class="label label-warning">Bugfix</span> Invalid Range header for resumed download with unknown content
+                    length (WebDAV) <span class="ticket">(<a target="_blank" href="https://trac.cyberduck.io/ticket/13920">#13920</a>)</span>
+                </li>
+                <li><span class="label label-warning">Bugfix</span> ETag comparison does not follow RFC 9110 weak comparison
+                    (WebDAV) <span class="ticket">(<a target="_blank" href="https://trac.cyberduck.io/ticket/18728">#18728</a>)</span>
+                </li>
+                <li><span class="label label-warning">Bugfix</span> Upload fails with 400 Bad Request during NTLM authentication (WebDAV, SharePoint) <span class="ticket">(<a target="_blank" href="https://trac.cyberduck.io/ticket/18909">#18909</a>)</span>
+                </li>
+                <li><span class="label label-warning">Bugfix</span> Large object header not removed when overwriting file (OpenStack
+                    Swift) <span class="ticket">(<a target="_blank" href="https://trac.cyberduck.io/ticket/18698">#18698</a>)</span>
+                </li>
+                <li><span class="label label-warning">Bugfix</span> Moving folder without placeholder object fails (Backblaze B2)
+                </li>
+                <li><span class="label label-warning">Bugfix</span> Upload to root of bookmark fails with stack overflow (Backblaze
+                    B2) <span class="ticket">(<a target="_blank" href="https://trac.cyberduck.io/ticket/16093">#16093</a>)</span>
+                </li>
+            </ul>
+        </td>
+    </tr>
+
+    <tr>
+        <td>
             <p><strong><a href="https://trac.cyberduck.io/milestone/9.6.0">9.6.0</a></strong>
                 <em>05 Nov 2026</em><br/>
                 <a class="btn btn-default btn-xs" href="https://update.cyberduck.io/Cyberduck-9.6.0.46406.zip"
