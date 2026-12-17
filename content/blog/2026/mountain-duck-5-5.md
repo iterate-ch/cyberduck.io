@@ -5,9 +5,9 @@ Category: Mountain Duck
 Categories: Mountain Duck
 Author: David Kocher
 Slug: mountain-duck-5-5
-Summary: Mountain Duck 5.5 adds chunked uploads for Nextcloud, faster streaming of large files in Integrated connect mode on macOS, resumable uploads for SMB and token expansion in ssh_config, together with many reliability fixes for SFTP, SMB, WebDAV and Cryptomator vaults.
+Summary: Mountain Duck 5.5 adds chunked uploads for Nextcloud, faster streaming of large files in Integrated connect mode on macOS, resumable uploads for SMB and token expansion in ssh_config. With fixes for SFTP, SMB, WebDAV and Cryptomator vaults among others, it contains more bug fixes than any Mountain Duck release before.
 
-[Mountain Duck 5.5](https://mountainduck.io/) is available as a free update for all users of Mountain Duck 5. It adds chunked uploads for Nextcloud, faster streaming of large files in *Integrated* connect mode on macOS and resumable uploads for SMB, and comes with a long list of reliability fixes across protocols.
+[Mountain Duck 5.5](https://mountainduck.io/) is available as a free update for all users of Mountain Duck 5. It adds chunked uploads for Nextcloud, faster streaming of large files in *Integrated* connect mode on macOS and resumable uploads for SMB, and comes with a long list of reliability fixes across protocols. With 31 bug fixes, it is the release with the most bug fixes in the history of Mountain Duck.
 
 ## Faster Streaming in Integrated Connect Mode
 
