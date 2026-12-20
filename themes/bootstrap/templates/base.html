@@ -3,6 +3,17 @@
     <head>
         {% block head %}
         <meta charset="utf-8">
+        <script>
+            /* Apply the color mode before rendering to avoid a flash of the light theme. Same modes and storage key as docs.cyberduck.io */
+            function setColorMode(mode) {
+                var root = document.documentElement;
+                var dark = mode === 'dark' || (mode !== 'light' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+                root.setAttribute('data-color-mode', mode);
+                root.classList.toggle('cd-dark', dark);
+                root.style.colorScheme = dark ? 'dark' : 'light';
+            }
+            try { setColorMode(localStorage._theme || 'auto'); } catch (e) { setColorMode('auto'); }
+        </script>
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         {% block description %}<meta name="description" content="">{% endblock %}
         <meta name="author" content="{{ AUTHOR }}">
@@ -180,5 +191,31 @@
                 </p>
             </div>
         </footer>
+        <script>
+            (function () {
+                var modes = ['auto', 'light', 'dark'];
+                var button = document.querySelector('.js-theme');
+                function current() {
+                    return document.documentElement.getAttribute('data-color-mode') || 'auto';
+                }
+                function label(mode) {
+                    if (button) button.setAttribute('aria-label', button.getAttribute('data-aria-' + mode));
+                }
+                if (button) {
+                    label(current());
+                    button.addEventListener('click', function () {
+                        var mode = modes[(modes.indexOf(current()) + 1) % modes.length];
+                        setColorMode(mode);
+                        try { localStorage._theme = mode; } catch (e) {}
+                        label(mode);
+                    });
+                }
+                if (window.matchMedia) {
+                    var query = window.matchMedia('(prefers-color-scheme: dark)');
+                    var follow = function () { if (current() === 'auto') setColorMode('auto'); };
+                    if (query.addEventListener) query.addEventListener('change', follow); else query.addListener(follow);
+                }
+            })();
+        </script>
     </body>
 </html>

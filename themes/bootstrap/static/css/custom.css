@@ -818,3 +818,677 @@ tt {
         position: static;
     }
 }
+
+/* Color mode toggle on the right of the products bar. Same icons and modes (auto, light, dark) as docs.cyberduck.io */
+.products-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 10px 0;
+}
+
+.theme-switch {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: #333;
+    cursor: pointer;
+    transition: background-color .15s;
+}
+
+.theme-switch:hover, .theme-switch:focus {
+    background-color: rgba(0, 0, 0, .1);
+}
+
+.theme-switch:focus:not(:focus-visible) {
+    outline: none;
+}
+
+.theme-switch .theme-icon {
+    --icon-url: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' viewBox='0 0 24 24'%3E%3Cpath d='M12 2v2M14.837 16.385a6 6 0 1 1-7.223-7.222c.624-.147.97.66.715 1.248a4 4 0 0 0 5.26 5.259c.589-.255 1.396.09 1.248.715M16 12a4 4 0 0 0-4-4M19 5l-1.256 1.256M20 12h2'/%3E%3C/svg%3E");
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    background-color: currentColor;
+    -webkit-mask: var(--icon-url) no-repeat center / 100% 100%;
+    mask: var(--icon-url) no-repeat center / 100% 100%;
+}
+
+[data-color-mode=light] .theme-switch .theme-icon {
+    --icon-url: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Cpath d='M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41'/%3E%3C/svg%3E");
+}
+
+[data-color-mode=dark] .theme-switch .theme-icon {
+    --icon-url: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'%3E%3Cpath d='M12 3a6.364 6.364 0 0 0 9 9 9 9 0 1 1-9-9z'/%3E%3C/svg%3E");
+}
+
+/* Dark mode. Set on <html> as class cd-dark by the color mode script in base.html, which follows the system setting
+   in auto mode. Scoped to its own class because docs.cyberduck.io imports this file and uses html.dark for its theme. */
+html.cd-dark {
+    --cd-bg: #18181a;
+    --cd-surface: #222225;
+    --cd-surface-2: #2b2b2f;
+    --cd-border: #38383d;
+    --cd-border-strong: #4a4a50;
+    --cd-text: #d6d6d9;
+    --cd-heading: #f1f1f3;
+    --cd-muted: #9b9ba2;
+    --cd-link: #6fb1ef;
+    --cd-link-hover: #a3cdf6;
+    background-color: var(--cd-bg);
+}
+
+html.cd-dark body {
+    background-color: var(--cd-bg);
+    color: var(--cd-text);
+}
+
+html.cd-dark h1, html.cd-dark h2, html.cd-dark h3, html.cd-dark h4, html.cd-dark h5, html.cd-dark h6,
+html.cd-dark .h1, html.cd-dark .h2, html.cd-dark .h3, html.cd-dark .h4, html.cd-dark .h5, html.cd-dark .h6 {
+    color: var(--cd-heading);
+}
+
+html.cd-dark h1 small, html.cd-dark h2 small, html.cd-dark h3 small, html.cd-dark h4 small,
+html.cd-dark .text-muted, html.cd-dark .help-block, html.cd-dark blockquote footer {
+    color: var(--cd-muted);
+}
+
+/* Buttons and labels rendered as links keep their own colors */
+html.cd-dark a:where(:not(.btn, .label)) {
+    color: var(--cd-link);
+}
+
+html.cd-dark a:where(:not(.btn, .label)):hover, html.cd-dark a:where(:not(.btn, .label)):focus {
+    color: var(--cd-link-hover);
+}
+
+html.cd-dark hr {
+    border-top-color: var(--cd-border);
+}
+
+html.cd-dark blockquote {
+    border-left-color: var(--cd-border-strong);
+}
+
+html.cd-dark mark, html.cd-dark .mark {
+    background-color: #5c4b12;
+    color: var(--cd-heading);
+}
+
+/* Header and sections with gradients */
+html.cd-dark body > header.index {
+    background: radial-gradient(circle farthest-corner at right bottom, #4a3c10 0, var(--cd-bg) 100%);
+}
+
+html.cd-dark body > header.default {
+    background-color: var(--cd-surface);
+}
+
+html.cd-dark body section#social {
+    background: radial-gradient(circle farthest-corner at left top, #4a3c10 0, var(--cd-bg) 100%);
+}
+
+html.cd-dark body section#content > section#protocols {
+    background: radial-gradient(circle farthest-corner at right bottom, #2e2e33 0, var(--cd-bg) 100%);
+}
+
+html.cd-dark body section#content > section#cryptomator {
+    background: radial-gradient(circle farthest-corner at right bottom, #1f4d20 0, var(--cd-bg) 100%);
+}
+
+/* The products bar keeps its brand yellow */
+html.cd-dark body section#products {
+    border-bottom-color: rgba(0, 0, 0, .3);
+}
+
+/* Navigation */
+html.cd-dark .navbar-default .navbar-nav > li > a {
+    color: var(--cd-muted);
+}
+
+html.cd-dark .navbar-default .navbar-nav > li > a:hover, html.cd-dark .navbar-default .navbar-nav > li > a:focus,
+html.cd-dark .navbar-default .navbar-nav > .active > a, html.cd-dark .navbar-default .navbar-nav > .active > a:hover,
+html.cd-dark .navbar-default .navbar-nav > .active > a:focus,
+html.cd-dark .navbar-default .navbar-nav > .open > a, html.cd-dark .navbar-default .navbar-nav > .open > a:hover,
+html.cd-dark .navbar-default .navbar-nav > .open > a:focus {
+    color: var(--cd-heading);
+    background-color: transparent;
+}
+
+html.cd-dark .navbar-default .navbar-toggle {
+    border-color: var(--cd-border-strong);
+}
+
+html.cd-dark .navbar-default .navbar-toggle:hover, html.cd-dark .navbar-default .navbar-toggle:focus {
+    background-color: var(--cd-surface-2);
+}
+
+html.cd-dark .navbar-default .navbar-toggle .icon-bar {
+    background-color: var(--cd-text);
+}
+
+@media (max-width: 991px) {
+    html.cd-dark .navbar-default .navbar-nav > li > a.navbar-link {
+        color: var(--cd-text);
+        background-color: var(--cd-surface);
+        border-color: var(--cd-border);
+    }
+
+    html.cd-dark .navbar-default .navbar-nav > li > a.navbar-link:hover,
+    html.cd-dark .navbar-default .navbar-nav > li > a.navbar-link:focus {
+        color: var(--cd-heading);
+        background-color: var(--cd-surface-2);
+        border-color: var(--cd-border-strong);
+    }
+
+    html.cd-dark .navbar-default .navbar-nav > li > a.navbar-link:has(> button) {
+        background: none;
+        border: none;
+    }
+}
+
+html.cd-dark .dropdown-menu {
+    background-color: var(--cd-surface);
+    border-color: var(--cd-border);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .4), 0 2px 6px rgba(0, 0, 0, .3);
+}
+
+html.cd-dark .dropdown-menu > li > a, html.cd-dark .navbar-default .navbar-nav .open .dropdown-menu > li > a {
+    color: var(--cd-text);
+}
+
+html.cd-dark .dropdown-menu > li > a:hover, html.cd-dark .dropdown-menu > li > a:focus,
+html.cd-dark .navbar-default .navbar-nav .open .dropdown-menu > li > a:hover,
+html.cd-dark .navbar-default .navbar-nav .open .dropdown-menu > li > a:focus {
+    color: var(--cd-heading);
+    background-color: var(--cd-surface-2);
+}
+
+html.cd-dark .dropdown-menu .divider {
+    background-color: var(--cd-border);
+}
+
+html.cd-dark .dropdown-header {
+    color: var(--cd-muted);
+}
+
+/* Footer */
+html.cd-dark body > footer {
+    border-top-color: var(--cd-border);
+    color: var(--cd-muted);
+}
+
+html.cd-dark body > footer a {
+    color: var(--cd-text);
+}
+
+html.cd-dark body > footer a:hover, html.cd-dark body > footer a:focus {
+    color: var(--cd-heading);
+}
+
+/* Buttons */
+html.cd-dark .btn-default {
+    color: var(--cd-text);
+    background-color: var(--cd-surface-2);
+    border-color: var(--cd-border-strong);
+}
+
+html.cd-dark .btn-default:hover, html.cd-dark .btn-default:focus, html.cd-dark .btn-default:active,
+html.cd-dark .btn-default.active, html.cd-dark .open > .dropdown-toggle.btn-default {
+    color: var(--cd-heading);
+    background-color: #36363b;
+    border-color: #5a5a61;
+}
+
+/* The near-black primary button disappears on the dark background */
+html.cd-dark .btn-primary {
+    color: #18181a;
+    background-color: #e6e6e8;
+    border-color: #e6e6e8;
+}
+
+html.cd-dark .btn-primary:hover, html.cd-dark .btn-primary:focus, html.cd-dark .btn-primary:active,
+html.cd-dark .btn-primary.active, html.cd-dark .btn-primary:active:hover, html.cd-dark .btn-primary:active:focus,
+html.cd-dark .open > .dropdown-toggle.btn-primary {
+    color: #18181a;
+    background-color: #fff;
+    border-color: #fff;
+}
+
+html.cd-dark .btn-link {
+    color: var(--cd-link);
+}
+
+/* Surfaces */
+html.cd-dark .well {
+    background-color: var(--cd-surface);
+    border-color: var(--cd-border);
+}
+
+html.cd-dark .panel {
+    background-color: var(--cd-surface);
+    border-color: var(--cd-border);
+}
+
+html.cd-dark .panel-default > .panel-heading {
+    color: var(--cd-heading);
+    background-color: var(--cd-surface-2);
+    border-color: var(--cd-border);
+}
+
+html.cd-dark .panel-footer {
+    background-color: var(--cd-surface-2);
+    border-top-color: var(--cd-border);
+}
+
+html.cd-dark .panel > .list-group .list-group-item, html.cd-dark .panel > .panel-collapse > .list-group .list-group-item {
+    border-color: var(--cd-border);
+}
+
+html.cd-dark .list-group-item {
+    color: var(--cd-text);
+    background-color: var(--cd-surface);
+    border-color: var(--cd-border);
+}
+
+html.cd-dark a.list-group-item:hover, html.cd-dark a.list-group-item:focus,
+html.cd-dark button.list-group-item:hover, html.cd-dark button.list-group-item:focus {
+    color: var(--cd-heading);
+    background-color: var(--cd-surface-2);
+}
+
+html.cd-dark .content li.list-group-item:nth-child(odd) {
+    background-color: var(--cd-surface);
+}
+
+html.cd-dark .thumbnail {
+    background-color: var(--cd-surface);
+    border-color: var(--cd-border);
+}
+
+html.cd-dark a.img-thumbnail:hover {
+    border-color: var(--cd-border-strong);
+    background: var(--cd-surface-2);
+}
+
+html.cd-dark .jumbotron {
+    color: inherit;
+}
+
+html.cd-dark .close {
+    color: #fff;
+    text-shadow: none;
+}
+
+/* Tables */
+html.cd-dark .table > thead > tr > th, html.cd-dark .table > tbody > tr > th, html.cd-dark .table > tbody > tr > td,
+html.cd-dark .table > tfoot > tr > td, html.cd-dark .table > thead > tr > td {
+    border-color: var(--cd-border);
+}
+
+html.cd-dark .table-striped > tbody > tr:nth-of-type(odd) {
+    background-color: var(--cd-surface);
+}
+
+html.cd-dark .table-hover > tbody > tr:hover {
+    background-color: var(--cd-surface-2);
+}
+
+html.cd-dark .table-bordered, html.cd-dark .table-bordered > thead > tr > th, html.cd-dark .table-bordered > tbody > tr > td {
+    border-color: var(--cd-border);
+}
+
+/* Alerts */
+html.cd-dark .alert-info {
+    color: #a9d6e8;
+    background-color: #15313b;
+    border-color: #1f4655;
+}
+
+html.cd-dark .alert-success {
+    color: #a8dba6;
+    background-color: #17321a;
+    border-color: #244a27;
+}
+
+html.cd-dark .alert-warning {
+    color: #ecd391;
+    background-color: #3a2f12;
+    border-color: #54441a;
+}
+
+html.cd-dark .alert-danger {
+    color: #f0aba5;
+    background-color: #3d1a18;
+    border-color: #592522;
+}
+
+html.cd-dark .alert .alert-link, html.cd-dark .alert a:where(:not(.btn, .label)) {
+    color: inherit;
+    text-decoration: underline;
+}
+
+html.cd-dark .alert h1, html.cd-dark .alert h2, html.cd-dark .alert h3, html.cd-dark .alert h4 {
+    color: inherit;
+}
+
+/* Labels */
+html.cd-dark .label-success {
+    background-color: #1f3d22;
+    color: #9fd89c;
+}
+
+html.cd-dark .label-warning {
+    background-color: #45380f;
+    color: #ecc865;
+}
+
+html.cd-dark .label-danger {
+    background-color: #4a1f1c;
+    color: #f2a59e;
+}
+
+html.cd-dark .label-primary {
+    background-color: #1b3352;
+    color: #9cc6f2;
+}
+
+html.cd-dark .label-info {
+    background-color: #173c47;
+    color: #93d1e3;
+}
+
+html.cd-dark .label-default {
+    background-color: #45454b;
+}
+
+/* Forms */
+html.cd-dark .form-control {
+    color: var(--cd-heading);
+    background-color: var(--cd-surface);
+    border-color: var(--cd-border-strong);
+}
+
+html.cd-dark .form-control::placeholder {
+    color: #77777e;
+}
+
+html.cd-dark .form-control[disabled], html.cd-dark .form-control[readonly], html.cd-dark fieldset[disabled] .form-control {
+    background-color: var(--cd-surface-2);
+}
+
+html.cd-dark .input-group-addon {
+    color: var(--cd-text);
+    background-color: var(--cd-surface-2);
+    border-color: var(--cd-border-strong);
+}
+
+html.cd-dark legend {
+    color: var(--cd-heading);
+    border-bottom-color: var(--cd-border);
+}
+
+/* Code */
+html.cd-dark code {
+    color: #f08ca6;
+    background-color: #2f2228;
+}
+
+html.cd-dark kbd {
+    color: var(--cd-bg);
+    background-color: var(--cd-text);
+}
+
+html.cd-dark pre {
+    color: var(--cd-text);
+    background-color: var(--cd-surface);
+}
+
+html.cd-dark pre code {
+    color: inherit;
+    background-color: transparent;
+}
+
+/* Tabs, pills, pagination */
+html.cd-dark .nav-tabs {
+    border-bottom-color: var(--cd-border);
+}
+
+html.cd-dark .nav-tabs > li > a:hover, html.cd-dark .nav > li > a:hover, html.cd-dark .nav > li > a:focus {
+    background-color: var(--cd-surface-2);
+    border-color: transparent;
+}
+
+html.cd-dark .nav-tabs > li.active > a, html.cd-dark .nav-tabs > li.active > a:hover, html.cd-dark .nav-tabs > li.active > a:focus {
+    color: var(--cd-heading);
+    background-color: var(--cd-bg);
+    border-color: var(--cd-border) var(--cd-border) transparent;
+}
+
+html.cd-dark .pagination > li > a, html.cd-dark .pagination > li > span, html.cd-dark .pager li > a, html.cd-dark .pager li > span {
+    color: var(--cd-link);
+    background-color: var(--cd-surface);
+    border-color: var(--cd-border);
+}
+
+html.cd-dark .pagination > li > a:hover, html.cd-dark .pagination > li > a:focus, html.cd-dark .pager li > a:hover {
+    background-color: var(--cd-surface-2);
+}
+
+html.cd-dark .pagination > .active > a, html.cd-dark .pagination > .active > span {
+    color: var(--cd-bg);
+    background-color: var(--cd-text);
+    border-color: var(--cd-text);
+}
+
+html.cd-dark .modal-content {
+    background-color: var(--cd-surface);
+    border-color: var(--cd-border);
+}
+
+html.cd-dark .modal-header, html.cd-dark .modal-footer {
+    border-color: var(--cd-border);
+}
+
+html.cd-dark .tooltip-inner {
+    color: var(--cd-bg);
+    background-color: var(--cd-heading);
+}
+
+html.cd-dark .tooltip.bottom .tooltip-arrow {
+    border-bottom-color: var(--cd-heading);
+}
+
+html.cd-dark .tooltip.top .tooltip-arrow {
+    border-top-color: var(--cd-heading);
+}
+
+html.cd-dark .tooltip.left .tooltip-arrow {
+    border-left-color: var(--cd-heading);
+}
+
+html.cd-dark .tooltip.right .tooltip-arrow {
+    border-right-color: var(--cd-heading);
+}
+
+/* Changelog */
+/* Releases are separated by borders only, like in light mode; the striped table background has no padding to sit in */
+html.cd-dark .page-changelog table.table > tbody > tr {
+    border-top-color: var(--cd-border);
+    background: none;
+}
+
+html.cd-dark .page-changelog td:first-child strong a {
+    color: var(--cd-heading);
+}
+
+html.cd-dark .page-changelog td:first-child strong a:hover,
+html.cd-dark .page-changelog td:first-child strong a:focus,
+html.cd-dark .page-changelog .ticket a:hover,
+html.cd-dark .page-changelog .ticket a:focus {
+    color: var(--cd-link);
+}
+
+html.cd-dark .page-changelog td:first-child em, html.cd-dark .page-changelog .ticket {
+    color: var(--cd-muted);
+}
+
+html.cd-dark .page-changelog table.table > tbody > tr:first-child > td:first-child strong:after {
+    background: var(--cd-heading);
+    color: var(--cd-bg);
+}
+
+html.cd-dark .changelog-toggle {
+    background: var(--cd-surface);
+    border-color: var(--cd-border-strong);
+    color: var(--cd-text);
+}
+
+html.cd-dark .changelog-toggle:hover, html.cd-dark .changelog-toggle:focus {
+    border-color: #5a5a61;
+    color: var(--cd-heading);
+}
+
+/* Blog index and articles (styles inline in include/blog-cards.html) */
+html.cd-dark .blog-header p, html.cd-dark .blog-archive, html.cd-dark .post-back, html.cd-dark .post-byline {
+    color: var(--cd-muted);
+}
+
+html.cd-dark .blog-chip {
+    border-color: var(--cd-border-strong);
+    color: var(--cd-text);
+}
+
+html.cd-dark .blog-chip:hover, html.cd-dark .blog-chip:focus {
+    border-color: #6a6a72;
+    color: var(--cd-heading);
+}
+
+html.cd-dark .blog-chip.active {
+    background: var(--cd-heading);
+    border-color: var(--cd-heading);
+    color: var(--cd-bg);
+}
+
+html.cd-dark .blog-card {
+    background: var(--cd-surface);
+    border-color: var(--cd-border);
+}
+
+html.cd-dark .blog-card:hover, html.cd-dark .blog-card:focus {
+    border-color: #5a5a61;
+}
+
+html.cd-dark .blog-card-image {
+    background: var(--cd-surface-2);
+}
+
+html.cd-dark .blog-card-image.placeholder {
+    background: #3a3218;
+}
+
+html.cd-dark .blog-card-image.placeholder.mountain-duck {
+    background: #1d2d42;
+}
+
+html.cd-dark .blog-card-title, html.cd-dark .post-title, html.cd-dark .post-byline strong, html.cd-dark .post-nav span {
+    color: var(--cd-heading);
+}
+
+html.cd-dark .blog-card-meta, html.cd-dark .post-nav small, html.cd-dark .post-body figcaption {
+    color: var(--cd-muted);
+}
+
+html.cd-dark .blog-card-summary, html.cd-dark .post-lede {
+    color: #b4b4ba;
+}
+
+html.cd-dark .blog-tag {
+    background: #45380f;
+    color: #ecc865;
+}
+
+html.cd-dark .blog-tag.mountain-duck {
+    background: #1b3352;
+    color: #9cc6f2;
+}
+
+html.cd-dark .blog-more {
+    color: var(--cd-link);
+}
+
+html.cd-dark .post-back:hover, html.cd-dark .post-back:focus {
+    color: var(--cd-heading);
+}
+
+html.cd-dark .blog-footer, html.cd-dark .post-header, html.cd-dark .post-nav, html.cd-dark .post-more,
+html.cd-dark .post-nav a, html.cd-dark .post-body th, html.cd-dark .post-body td, html.cd-dark .post-body hr {
+    border-color: var(--cd-border);
+}
+
+html.cd-dark .post-nav a:hover, html.cd-dark .post-nav a:focus {
+    border-color: #5a5a61;
+}
+
+html.cd-dark .post-body {
+    color: var(--cd-text);
+}
+
+html.cd-dark .post-body blockquote {
+    color: #b4b4ba;
+}
+
+html.cd-dark .post-body p > img, html.cd-dark .post-body p > a > img, html.cd-dark .post-body figure img {
+    border-color: var(--cd-border);
+}
+
+html.cd-dark .post-body code {
+    background: #2f2228;
+    color: #f08ca6;
+}
+
+html.cd-dark .post-body pre {
+    background: var(--cd-surface);
+}
+
+/* Sponsors (styles inline in include/sponsors.html) */
+html.cd-dark .sponsor-tiers .list-group-item.inherited {
+    color: var(--cd-muted);
+}
+
+html.cd-dark .sponsor-tiers .list-group-item .glyphicon-ok {
+    color: #7fcf7c;
+}
+
+/* Mastodon posts (toots.css) */
+html.cd-dark .toot {
+    background: var(--cd-surface);
+    border-color: var(--cd-border);
+}
+
+html.cd-dark .toot:hover {
+    border-color: var(--cd-border-strong);
+}
+
+html.cd-dark .toot .display-name, html.cd-dark .toot .body {
+    color: var(--cd-text);
+}
+
+html.cd-dark .toot .username, html.cd-dark .toot .permalink {
+    color: var(--cd-muted);
+}
+
+html.cd-dark .toot .permalink:hover, html.cd-dark .toot .permalink:focus {
+    color: var(--cd-link);
+}
+
+html.cd-dark .toot .attachment {
+    border-color: var(--cd-border);
+}
