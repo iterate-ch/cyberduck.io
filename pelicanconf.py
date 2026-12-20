@@ -125,7 +125,7 @@ SPONSOR_EMAIL = 'support@cyberduck.io'
 SPONSORS = {
     'files.com': {
         'name': 'Files.com',
-        'url': 'https://www.files.com/',
+        'url': 'https://www.files.com/?utm_source=cyberduck.io&utm_medium=referral&utm_campaign=sponsor',
         'logo': 'https://www.files.com/_next/static/media/files-com.41i2o169773m5.svg',
         'tier': 'Gold',
         'protocol': 'files.com',
@@ -133,7 +133,7 @@ SPONSORS = {
     },
     'spectra': {
         'name': 'Spectra Logic',
-        'url': 'https://spectralogic.com/',
+        'url': 'https://spectralogic.com/?utm_source=cyberduck.io&utm_medium=referral&utm_campaign=sponsor',
         'logo': 'https://spectralogic.com/wp-content/uploads/SpectraLogo-2023.webp',
         'tier': 'Gold',
         'protocol': 'spectra',
