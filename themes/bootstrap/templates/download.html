@@ -1,16 +1,16 @@
-{% extends "register.html" %}
+{% extends "page.html" %}
+{% import "include/contribute.html" as contribute with context %}
 
 {% block content %}
 <div class="container">
     <p class="help-block"></p>
     {% include "include/adsense.html" %}
 </div>
-{{ super() }}
-{% endblock %}
-
-{% block contribute %}
     <section class="container">
-        {{ self.contribute_intro() }}
+        {{ page.content }}
+    </section>
+    <section class="container">
+        {{ contribute.intro() }}
         <div class="row">
             <div class="col-sm-6">
                 <div class="panel panel-default">
@@ -28,7 +28,7 @@
                 </div>
             </div>
             <div class="col-sm-6">
-                {{ self.organizations() }}
+                {{ contribute.organizations() }}
             </div>
         </div>
     </section>

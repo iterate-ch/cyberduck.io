@@ -1,5 +1,5 @@
 {% extends "payment.html" %}
-{% import "include/sponsors.html" as sponsors with context %}
+{% import "include/contribute.html" as contribute with context %}
 
 {% block content %}
     {% if page.content %}
@@ -9,7 +9,7 @@
     {% endif %}
     {% block contribute %}
     <section class="container">
-        {{ self.contribute_intro() }}
+        {{ contribute.intro() }}
         <div class="row">
             <div class="col-md-8" id="individual">
                 <h3>For individuals
@@ -24,39 +24,12 @@
                 {{ self.payment() }}
             </div>
             <div class="col-md-4">
-                {{ self.organizations() }}
+                {{ contribute.organizations() }}
             </div>
         </div>
     </section>
     {% endblock %}
 {% endblock %}
-
-{% block contribute_intro %}
-        <h2>Contribute to Cyberduck
-            <small>
-                Cyberduck is <a class="ext" href="http://www.gnu.org/philosophy/free-sw.html">free
-                software</a>. It costs money to write, support and distribute it, and that money
-                comes from the people and companies who use it.
-            </small>
-        </h2>
-{% endblock %}
-
-{% block organizations %}
-                <div class="panel panel-default">
-                    <div class="panel-body">
-                        <h3>For organizations
-                            <small>Become a sponsor.</small>
-                        </h3>
-                        <p>
-                            Your company relies on Cyberduck across many workstations or builds on a protocol it
-                            supports. A recurring sponsorship keeps it maintained and gives you support and
-                            compliance assurance.
-                        </p>
-                        <a class="btn btn-primary" href="{{ SITEURL }}/sponsor">Sponsor Cyberduck</a>
-                    </div>
-                </div>
-{% endblock %}
-
 
 {% block form %}
     <fieldset class="well" id="payment-key">

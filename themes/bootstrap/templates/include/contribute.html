@@ -1,0 +1,27 @@
+{#- Shared by /donate (register.html) and /download (download.html). Import with context for SITEURL. -#}
+
+{% macro intro() %}
+        <h2>Contribute to Cyberduck
+            <small>
+                Cyberduck is <a class="ext" href="http://www.gnu.org/philosophy/free-sw.html">free
+                software</a>. It costs money to write, support and distribute it, and that money
+                comes from the people and companies who use it.
+            </small>
+        </h2>
+{% endmacro %}
+
+{% macro organizations() %}
+                <div class="panel panel-default">
+                    <div class="panel-body">
+                        <h3>For organizations
+                            <small>Become a sponsor.</small>
+                        </h3>
+                        <p>
+                            Your company relies on Cyberduck across many workstations or builds on a protocol it
+                            supports. A recurring sponsorship keeps it maintained and gives you support and
+                            compliance assurance.
+                        </p>
+                        <a class="btn btn-primary" href="{{ SITEURL }}/sponsor">Sponsor Cyberduck</a>
+                    </div>
+                </div>
+{% endmacro %}
