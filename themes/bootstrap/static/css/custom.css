@@ -1,4 +1,7 @@
-@import url(https://fonts.googleapis.com/css?family=Droid+Sans:400,700);
+/* System font stack, also used by docs.cyberduck.io which imports this file */
+:root {
+    --cd-font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Droid Sans", "Helvetica Neue", Arial, sans-serif;
+}
 
 .alert h1, .alert h2, .alert h3 {
     margin-top: 0;
@@ -136,7 +139,7 @@ a:hover, a:focus {
 }
 
 body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Droid Sans", "Helvetica Neue", Arial, sans-serif;
+    font-family: var(--cd-font-sans);
     font-size: 18px;
     color: #333;
     -webkit-font-smoothing: antialiased;
@@ -144,7 +147,7 @@ body {
 }
 
 h1, h2, h3, h4, h5, h6 {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Droid Sans", "Helvetica Neue", Arial, sans-serif;
+    font-family: var(--cd-font-sans);
     font-weight: 600;
     letter-spacing: -.01em;
     color: #2c2c2c;
