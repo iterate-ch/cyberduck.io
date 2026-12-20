@@ -116,3 +116,27 @@ JS_MIN = False
 
 from datetime import date
 CURRENTYEAR = date.today().year
+
+# Contact address for sponsorship inquiries
+SPONSOR_EMAIL = 'support@cyberduck.io'
+
+# Sponsors shown on /donate, /sponsor and on the protocol page referenced by `protocol` (slug).
+# A protocol page shows a badge when it sets <meta name="sponsor" content="KEY"/> with KEY from this dict.
+SPONSORS = {
+    'files.com': {
+        'name': 'Files.com',
+        'url': 'https://www.files.com/',
+        'logo': 'https://www.files.com/_next/static/media/files-com.41i2o169773m5.svg',
+        'tier': 'Gold',
+        'protocol': 'files.com',
+        'protocol_name': 'Files.com',
+    },
+    'spectra': {
+        'name': 'Spectra Logic',
+        'url': 'https://spectralogic.com/',
+        'logo': 'https://spectralogic.com/wp-content/uploads/SpectraLogo-2023.webp',
+        'tier': 'Gold',
+        'protocol': 'spectra',
+        'protocol_name': 'Spectra S3',
+    },
+}

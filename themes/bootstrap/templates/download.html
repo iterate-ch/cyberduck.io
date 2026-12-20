@@ -7,3 +7,29 @@
 </div>
 {{ super() }}
 {% endblock %}
+
+{% block contribute %}
+    <section class="container">
+        {{ self.contribute_intro() }}
+        <div class="row">
+            <div class="col-sm-6">
+                <div class="panel panel-default">
+                    <div class="panel-body">
+                        <h3>For individuals
+                            <small>Donate and get a registration key.</small>
+                        </h3>
+                        <p>
+                            A one-time contribution, starting at 10 USD, registers Cyberduck to your name and turns
+                            off the donation prompt. Or buy Cyberduck from the <a href="/appstore">Mac App Store</a>
+                            or <a href="/windowsstore">Windows Store</a>.
+                        </p>
+                        <a class="btn btn-success" href="{{ SITEURL }}/donate">Donate</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-6">
+                {{ self.organizations() }}
+            </div>
+        </div>
+    </section>
+{% endblock %}

@@ -1,5 +1,14 @@
 {% extends "page.html" %}
+{% import "include/sponsors.html" as sponsors with context %}
 
 {% block content %}
+{% if page.sponsor and page.sponsor in SPONSORS %}
+    {{ sponsors.style() }}
+    {# Insert the sponsor badge right after the page title #}
+    <div class="container page-{{ page.slug }}">
+        {{ page.content|replace('</h2>', '</h2>' ~ sponsors.badge(SPONSORS[page.sponsor]), 1) }}
+    </div>
+{% else %}
 {{ super() }}
+{% endif %}
 {% endblock %}

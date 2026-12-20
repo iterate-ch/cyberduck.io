@@ -1,42 +1,67 @@
 {% extends "payment.html" %}
+{% import "include/sponsors.html" as sponsors with context %}
 
 {% block content %}
+    {% if page.content %}
+        <section class="container">
+            {{ page.content }}
+        </section>
+    {% endif %}
+    {% block contribute %}
     <section class="container">
-        <h2>
-            Cyberduck is <a class="ext" href="http://www.gnu.org/philosophy/free-sw.html">free software</a>, but it
-            still costs money to write, support, and distribute it.
+        {{ self.contribute_intro() }}
+        <div class="row">
+            <div class="col-md-8" id="individual">
+                <h3>For individuals
+                    <small>Donate and get a registration key.</small>
+                </h3>
+                <p>
+                    Contribute 10 USD or more and you receive a registration key that registers Cyberduck to your
+                    name and turns off the donation prompt shown after installing or updating. The key works on all
+                    your computers but is personal and not to be shared. Or buy Cyberduck from the
+                    <a href="/appstore">Mac App Store</a> or <a href="/windowsstore">Windows Store</a>.
+                </p>
+                {{ self.payment() }}
+            </div>
+            <div class="col-md-4">
+                {{ self.organizations() }}
+            </div>
+        </div>
+    </section>
+    {% endblock %}
+{% endblock %}
+
+{% block contribute_intro %}
+        <h2>Contribute to Cyberduck
             <small>
-                As a contributor you receive a registration key that disables the donation prompt. Or buy
-                Cyberduck from the <a href="/appstore">Mac App Store</a> or <a href="/windowsstore">Windows Store</a>.
+                Cyberduck is <a class="ext" href="http://www.gnu.org/philosophy/free-sw.html">free
+                software</a>. It costs money to write, support and distribute it, and that money
+                comes from the people and companies who use it.
             </small>
         </h2>
+{% endblock %}
 
-        <h3>Free Software.
-            <small><a class="ext" href="http://www.gnu.org/philosophy/free-sw.html">Free
-                software</a> is a matter of the users freedom to run, copy,
-                distribute, study, change and improve the software. The continued donations of users is what allows
-                Cyberduck to be available for free today. If you find this program useful, please
-                consider making a donation or buy the version from the <a href="/appstore">Mac App Store</a> or <a href="/windowsstore">Windows Store</a>.
-                It will help to make Cyberduck even better!
-            </small>
-        </h3>
-    </section>
-    {{ super() }}
+{% block organizations %}
+                <div class="panel panel-default">
+                    <div class="panel-body">
+                        <h3>For organizations
+                            <small>Become a sponsor.</small>
+                        </h3>
+                        <p>
+                            Your company relies on Cyberduck across many workstations or builds on a protocol it
+                            supports. A recurring sponsorship keeps it maintained and gives you support and
+                            compliance assurance.
+                        </p>
+                        <a class="btn btn-primary" href="{{ SITEURL }}/sponsor">Sponsor Cyberduck</a>
+                    </div>
+                </div>
 {% endblock %}
 
 
 {% block form %}
-    <h3>Get a registration key.
-        <small> As a contributor (minimum amount 10 USD) you receive a registration key
-            that registers the installed application to your name and disables the donation prompt that is
-            otherwise displayed after installing or
-            updating Cyberduck. The registration key can be used on multiple computers but is personal and is not to
-            be shared.
-        </small>
-    </h3>
     <fieldset class="well" id="payment-key">
         <div class="row">
-            <div class="col-xs-2">
+            <div class="col-xs-3">
                 <label for="installations">Installations</label>
                 <input class="form-control input-sm" size="5" type="text" id="installations"
                        name="volume" placeholder="1" autocomplete="off"/>
@@ -51,7 +76,7 @@
 
                 <p class="help-block"></p>
             </div>
-            <div class="col-xs-2">
+            <div class="col-xs-3">
                 <label for="currency">Currency</label>
                 <select id="currency" class="form-control input-sm"
                         name="currency">
@@ -61,7 +86,7 @@
 
                 <p class="help-block"></p>
             </div>
-            <div class="col-xs-8">
+            <div class="col-xs-6">
                 <label for="amount">Amount</label>
                 <input id="amount" name="amount" type="number" class="form-control input-sm" size="4"
                        placeholder="€" min="10" max="9000" step="any"

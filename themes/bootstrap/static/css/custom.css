@@ -1142,6 +1142,11 @@ html.cd-dark .jumbotron {
     color: inherit;
 }
 
+/* Turn the dark iterate wordmark white while keeping the pink mark */
+html.cd-dark .iterate-logo {
+    filter: invert(1) hue-rotate(180deg);
+}
+
 html.cd-dark .close {
     color: #fff;
     text-shadow: none;

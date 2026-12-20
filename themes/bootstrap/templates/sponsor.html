@@ -1,0 +1,187 @@
+{% extends "page.html" %}
+{% import "include/sponsors.html" as sponsors with context %}
+
+{% set tiers = [
+    {
+        'name': 'Bronze',
+        'class': 'tier-bronze',
+        'icon': 'heart',
+        'kind': 'General sponsorship',
+        'description': 'A recurring contribution to the development of Cyberduck as a whole.',
+        'summary': 'Support ongoing development.',
+        'features': [
+            'Logo and link on the sponsors page',
+            'Volume registration keys for your organization',
+            'Invoice billing and purchase orders',
+        ],
+    },
+    {
+        'name': 'Silver',
+        'class': 'tier-silver',
+        'icon': 'star',
+        'kind': 'General sponsorship',
+        'description': 'A recurring contribution to the development of Cyberduck as a whole.',
+        'summary': 'Support with assurance for your deployment.',
+        'inherits': 'Bronze',
+        'features': [
+            'Priority email support with response within 2 business days',
+            'Compliance documents: security questionnaire, SBOM, vulnerability disclosure policy',
+        ],
+    },
+    {
+        'name': 'Gold',
+        'class': 'tier-gold',
+        'icon': 'certificate',
+        'id': 'protocol',
+        'kind': 'Protocol sponsorship',
+        'description': 'Fund the maintenance of a specific protocol connection, such as your storage platform or the one your workflows depend on. That protocol\'s page shows your sponsorship.',
+        'examples': True,
+        'summary': 'Sponsor a protocol and help set priorities.',
+        'inherits': 'Silver',
+        'features': [
+            'Protocol sponsorship with a badge on the protocol page',
+            'Prominent logo on the sponsors page',
+            'Support SLA with response within 1 business day',
+            'Quarterly roadmap call with the developers',
+        ],
+    },
+] %}
+
+{% block content %}
+    {{ sponsors.style() }}
+    <section class="container">
+        <h2>Sponsor Cyberduck
+            <small>
+                Cyberduck has been developed as open source for more than 20 years.
+                Thousands of organizations use Cyberduck to move data to and from servers, cloud storage and
+                archives. Sponsoring funds the ongoing maintenance, security and protocol work that your teams rely
+                on, and gives your organization a direct line to the developers.
+            </small>
+        </h2>
+
+        <div class="row section">
+            <div class="col-sm-4">
+                <h3><span class="glyphicon glyphicon-refresh" aria-hidden="true"></span> Sustain</h3>
+                <p>
+                    Keep the software you deploy maintained, compatible with new operating system releases and quick
+                    to receive security fixes.
+                </p>
+            </div>
+            <div class="col-sm-4">
+                <h3><span class="glyphicon glyphicon-road" aria-hidden="true"></span> Influence</h3>
+                <p>
+                    Help set priorities for the protocols and features your organization uses.
+                </p>
+            </div>
+            <div class="col-sm-4">
+                <h3><span class="glyphicon glyphicon-ok-circle" aria-hidden="true"></span> Assurance</h3>
+                <p>
+                    Get defined support response times and the documents your procurement and security teams ask
+                    for.
+                </p>
+            </div>
+        </div>
+
+        <div class="jumbotron section text-center">
+            <h3>Our sponsors
+                <small>Thank you for keeping Cyberduck free for everyone.</small>
+            </h3>
+            {{ sponsors.logos(large=True) }}
+        </div>
+
+        <div class="row section sponsor-tiers">
+            {% for tier in tiers %}
+                <div class="col-sm-4">
+                    <div class="panel panel-default {{ tier.class }}"{% if tier.id %} id="{{ tier.id }}"{% endif %}>
+                        <div class="panel-heading">
+                            <h3><span class="glyphicon glyphicon-{{ tier.icon }}" aria-hidden="true"></span> {{ tier.name }}
+                                <small>{{ tier.summary }}</small>
+                            </h3>
+                        </div>
+                        <div class="panel-body">
+                            <h4>{{ tier.kind }}</h4>
+                            <p>{{ tier.description }}</p>
+                            {% if tier.examples %}
+                                <p class="text-muted">
+                                    {% for key, sponsor in SPONSORS|dictsort %}
+                                        <a href="{{ SITEURL }}/{{ sponsor.protocol }}">{{ sponsor.protocol_name }}</a>
+                                        {%- if not loop.last %} and {% endif %}
+                                    {%- endfor %} are sponsored this way.
+                                </p>
+                            {% endif %}
+                        </div>
+                        <ul class="list-group">
+                            {% if tier.inherits %}
+                                <li class="list-group-item inherited">Everything in {{ tier.inherits }}, plus</li>
+                            {% endif %}
+                            {% for feature in tier.features %}
+                                <li class="list-group-item">
+                                    <span class="glyphicon glyphicon-ok" aria-hidden="true"></span>{{ feature }}
+                                </li>
+                            {% endfor %}
+                        </ul>
+                        <div class="panel-body">
+                            <p class="text-muted">Recurring, billed monthly or yearly. Pricing on request.</p>
+                            <a class="btn btn-default"
+                               href="mailto:{{ SPONSOR_EMAIL }}?subject={{ ('Cyberduck ' ~ tier.name ~ ' sponsorship')|urlencode }}">
+                                Contact us
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+
+        <div class="section">
+            <h3>Deploying Cyberduck in your organization?
+                <small>Many sponsors deploy Cyberduck widely and need more than software. We can help with:</small>
+            </h3>
+            <ul>
+                <li>Support with agreed response times (SLA)</li>
+                <li>Compliance and security documentation for vendor assessments</li>
+                <li>Volume registration keys, and deployment through MDM or software distribution</li>
+                <li>Invoicing with purchase orders and tax forms</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h3>Frequently asked questions</h3>
+            <dl>
+                <dt>Is sponsoring a donation?</dt>
+                <dd><p>No. You receive an invoice for it.</p></dd>
+                <dt>Can we sponsor a protocol that isn't supported yet?</dt>
+                <dd><p>Yes. Contact us to discuss.</p></dd>
+                <dt>Can we cancel?</dt>
+                <dd><p>Yes. Sponsorships renew monthly or yearly and you can cancel before each renewal.</p></dd>
+                <dt>Does sponsorship include Mountain Duck?</dt>
+                <dd><p><a href="https://mountainduck.io/">Mountain Duck</a> is a separate product. Ask us about
+                    combined arrangements.</p></dd>
+                <dt>We only need a few registration keys.</dt>
+                <dd><p>You don't need to be a sponsor for that. <a href="{{ SITEURL }}/donate#individual">Donate</a>
+                    and set the number of installations.</p></dd>
+            </dl>
+        </div>
+
+        <div class="section">
+            <h3>Interested in sponsoring?
+                <small>Write to us and we'll get back to you within two business days.</small>
+            </h3>
+            <div class="media">
+                <div class="media-left media-middle">
+                    <a href="https://iterate.ch/"><img class="iterate-logo" src="https://iterate.ch/img/iterate.svg" alt="iterate GmbH"></a>
+                </div>
+                <div class="media-body media-middle">
+                    <p>
+                        Sponsorships are a business arrangement with <a href="https://iterate.ch/">iterate GmbH</a>,
+                        the company that develops Cyberduck and <a href="https://mountainduck.io/">Mountain Duck</a>.
+                        You sign the agreement with and receive invoices from iterate GmbH.
+                    </p>
+                    <a class="btn btn-primary btn-lg"
+                       href="mailto:{{ SPONSOR_EMAIL }}?subject={{ 'Cyberduck sponsorship'|urlencode }}">
+                        Contact us
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}
