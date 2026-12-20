@@ -1,9 +1,11 @@
-{% extends "register.html" %}
+{% extends "page.html" %}
 
 {% block content %}
 <div class="container">
     <p class="help-block"></p>
     {% include "include/adsense.html" %}
 </div>
-{{ super() }}
+<section class="container">
+    {{ page.content }}
+</section>
 {% endblock %}
