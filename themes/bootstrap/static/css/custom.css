@@ -422,6 +422,13 @@ a.img-thumbnail:hover {
     box-shadow: 0 0 0 3px rgba(51, 122, 183, .25);
 }
 
+/* Show focus rings for keyboard navigation only, not after a mouse click */
+.btn:focus:not(:focus-visible), .btn:active:focus:not(:focus-visible), .btn.active:focus:not(:focus-visible),
+.navbar a:focus:not(:focus-visible) {
+    outline: none;
+    box-shadow: none;
+}
+
 .btn:active, .btn.active {
     box-shadow: none;
 }
