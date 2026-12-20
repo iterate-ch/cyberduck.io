@@ -8,23 +8,26 @@
         <meta name="template" content="protocol"/>
     </head>
     <body>
-        <div class="media">
-            <div class="media-body">
-                <h2>WebDAV
-                    <small>Best interoperability with WebDAV servers.</small>
-                </h2>
-                <p>
-                    WebDAV is widely deployed in many enterprise file sharing solutions. Whether it is your personal NAS,
-                    university or enterprise file sharing solution – our best-of-breed WebDAV client implementation
-                    makes it hassle
-                    free to mount your files securely on your desktop with <a href="https://mountainduck.io/">Mountain
-                    Duck</a> or manage files with <a href="https://cyberduck.io">Cyberduck</a>.
-                </p>
-                <p>
-                    <span class="glyphicon glyphicon-question-sign" aria-hidden="true"></span>
-                    <a href="https://docs.cyberduck.io/protocols/webdav/">Documentation</a>
-                </p>
-                <div class="alert alert-info">
+        <h2>WebDAV
+            <small>Best interoperability with WebDAV servers.</small>
+        </h2>
+        <p>
+            WebDAV is widely deployed in many enterprise file sharing solutions. Whether it is your personal NAS,
+            university or enterprise file sharing solution – our best-of-breed WebDAV client implementation
+            makes it hassle
+            free to mount your files securely on your desktop with <a href="https://mountainduck.io/">Mountain
+            Duck</a> or manage files with <a href="https://cyberduck.io">Cyberduck</a>.
+        </p>
+        <p>
+            <span class="glyphicon glyphicon-question-sign" aria-hidden="true"></span>
+            <a href="https://docs.cyberduck.io/protocols/webdav/">Documentation</a>
+        </p>
+        <div class="alert alert-info">
+            <div class="media">
+                <div class="media-left">
+                    <img src="//cdn.cyberduck.io/img/ftp.png" width="128px">
+                </div>
+                <div class="media-body">
                     <h3>Authentication methods</h3>
                     <ul>
                         <li>Basic and Digest authentication methods</li>
@@ -32,197 +35,194 @@
                         <li>Client certificate (Mutual TLS)</li>
                     </ul>
                 </div>
-                <div class="thumbnail">
-                    <img class="img-responsive"
-                         src="//cdn.cyberduck.io/img/screenshots/screenshot-webdav-finderextension.png"/>
+            </div>
+        </div>
+        <div class="thumbnail">
+            <img class="img-responsive"
+                 src="//cdn.cyberduck.io/img/screenshots/screenshot-webdav-finderextension.png"/>
+        </div>
+        <h3>Features</h3>
+        <div class="alert alert-warning">
+            <div class="row">
+                <div class="col-md-4">
+                    <p><span class="glyphicon glyphicon-ok-sign" aria-hidden="true"></span>
+                        <strong><a href="https://docs.cyberduck.io/protocols/webdav/#ssl-tls-support">TLS 1.3</a></strong><br>
+                        Secure connections over HTTPS with TLS 1.3.
+                    </p>
+                </div>
+                <div class="col-md-4">
+                    <p><span class="glyphicon glyphicon-ok-sign" aria-hidden="true"></span>
+                        <strong><a href="https://docs.cyberduck.io/protocols/webdav/#mutual-tls-mtls">Client Certificates</a></strong><br>
+                        Mutual TLS with a client certificate chosen in the bookmark or from a smartcard.
+                    </p>
+                </div>
+                <div class="col-md-4">
+                    <p><span class="glyphicon glyphicon-ok-sign" aria-hidden="true"></span>
+                        <strong><a href="https://docs.cyberduck.io/protocols/webdav/#integrated-windows-authentication-iwa">Windows Authentication</a></strong><br>
+                        Integrated Windows Authentication and NTLM for servers such as SharePoint and IIS.
+                    </p>
                 </div>
             </div>
-            <div class="media-right">
-                <img src="//cdn.cyberduck.io/img/ftp.png" width="256px">
+            <div class="row">
+                <div class="col-md-4">
+                    <p><span class="glyphicon glyphicon-ok-sign" aria-hidden="true"></span>
+                        <strong><a href="https://docs.cyberduck.io/protocols/webdav/#metadata">Metadata</a></strong><br>
+                        Edit custom WebDAV properties of files.
+                    </p>
+                </div>
+                <div class="col-md-4">
+                    <p><span class="glyphicon glyphicon-ok-sign" aria-hidden="true"></span>
+                        <strong>Server Side Copy</strong><br>
+                        Files are copied on the server and folders are deleted with a single request.
+                    </p>
+                </div>
+                <div class="col-md-4">
+                    <p><span class="glyphicon glyphicon-ok-sign" aria-hidden="true"></span>
+                        <strong><a href="https://docs.cyberduck.io/protocols/webdav/#providers">Providers</a></strong><br>
+                        Connection profiles for popular providers.
+                    </p>
+                </div>
             </div>
-            <h3>Features</h3>
-            <div class="alert alert-warning">
+        </div>
+        <h3>Providers</h3>
+        <p class="alert alert-warning">
+            We do not endorse any particular provider. This list is in not exhaustive and in no particular order.
+        </p>
+        <ul class="list-group">
+            <li class="list-group-item">
                 <div class="row">
-                    <div class="col-md-4">
-                        <p><span class="glyphicon glyphicon-ok-sign" aria-hidden="true"></span>
-                            <strong><a href="https://docs.cyberduck.io/protocols/webdav/#ssl-tls-support">TLS 1.3</a></strong><br>
-                            Secure connections over HTTPS with TLS 1.3.
-                        </p>
-                    </div>
-                    <div class="col-md-4">
-                        <p><span class="glyphicon glyphicon-ok-sign" aria-hidden="true"></span>
-                            <strong><a href="https://docs.cyberduck.io/protocols/webdav/#mutual-tls-mtls">Client Certificates</a></strong><br>
-                            Mutual TLS with a client certificate chosen in the bookmark or from a smartcard.
-                        </p>
-                    </div>
-                    <div class="col-md-4">
-                        <p><span class="glyphicon glyphicon-ok-sign" aria-hidden="true"></span>
-                            <strong><a href="https://docs.cyberduck.io/protocols/webdav/#integrated-windows-authentication-iwa">Windows Authentication</a></strong><br>
-                            Integrated Windows Authentication and NTLM for servers such as SharePoint and IIS.
-                        </p>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-md-4">
-                        <p><span class="glyphicon glyphicon-ok-sign" aria-hidden="true"></span>
-                            <strong><a href="https://docs.cyberduck.io/protocols/webdav/#metadata">Metadata</a></strong><br>
-                            Edit custom WebDAV properties of files.
-                        </p>
-                    </div>
-                    <div class="col-md-4">
-                        <p><span class="glyphicon glyphicon-ok-sign" aria-hidden="true"></span>
-                            <strong>Server Side Copy</strong><br>
-                            Files are copied on the server and folders are deleted with a single request.
-                        </p>
-                    </div>
-                    <div class="col-md-4">
-                        <p><span class="glyphicon glyphicon-ok-sign" aria-hidden="true"></span>
-                            <strong><a href="https://docs.cyberduck.io/protocols/webdav/#providers">Providers</a></strong><br>
-                            Connection profiles for popular providers.
-                        </p>
-                    </div>
-                </div>
-            </div>
-            <h3>Providers</h3>
-            <p class="alert alert-warning">
-                We do not endorse any particular provider. This list is in not exhaustive and in no particular order.
-            </p>
-            <ul class="list-group">
-                <li class="list-group-item">
-                    <div class="row">
-                        <div class="col-md-6">
-                            <div class="media">
-                                <div class="media-body">
-                                    <div class="media-heading">
-                                        <h3>Nextcloud Files</h3>
-                                        <p>
-                                            Access your files on <a href="https://nextcloud.com/files/">Nextcloud
-                                            Files</a> without synchronizing all files to your computer.
-                                        </p>
-                                        <p>
-                                            <span class="glyphicon glyphicon-heart" aria-hidden="true"></span>
-                                            The connection profile is bundled by default.</p>
-                                        <p>
-                                        <p>
-                                            <span class="glyphicon glyphicon-question-sign" aria-hidden="true"></span>
-                                            <a href="https://docs.cyberduck.io/protocols/webdav/nextcloud/">Documentation</a>
-                                        </p>
-                                        <blockquote>
-                                            <p>is an on-premise, open source file sync and share solution designed to be
-                                                easy-to-use and highly secure. Enables enterprises to take back control
-                                                over their data, ensuring
-                                                compliance, security and instant availability wherever their employees
-                                                are.</p>
-                                        </blockquote>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-md-6">
+                    <div class="col-md-6">
+                        <div class="media">
                             <div class="media-body">
                                 <div class="media-heading">
-                                    <h3>Seafile</h3>
+                                    <h3>Nextcloud Files</h3>
                                     <p>
-                                        Access your files on <a href="https://seafile.com/">Seafile</a>
-                                        without installing their client and synchronizing all files to your computer.
+                                        Access your files on <a href="https://nextcloud.com/files/">Nextcloud
+                                        Files</a> without synchronizing all files to your computer.
                                     </p>
+                                    <p>
+                                        <span class="glyphicon glyphicon-heart" aria-hidden="true"></span>
+                                        The connection profile is bundled by default.</p>
+                                    <p>
                                     <p>
                                         <span class="glyphicon glyphicon-question-sign" aria-hidden="true"></span>
-                                        <a href="https://docs.cyberduck.io/protocols/webdav/seafile/">Documentation</a>
+                                        <a href="https://docs.cyberduck.io/protocols/webdav/nextcloud/">Documentation</a>
                                     </p>
                                     <blockquote>
-                                        <p>Seafile is an enterprise file hosting platform with high reliability and
-                                            performance. Put files on your own server. Sync and share files across
-                                            different devices, or access all the files as a virtual disk.</p>
+                                        <p>is an on-premise, open source file sync and share solution designed to be
+                                            easy-to-use and highly secure. Enables enterprises to take back control
+                                            over their data, ensuring
+                                            compliance, security and instant availability wherever their employees
+                                            are.</p>
                                     </blockquote>
                                 </div>
                             </div>
                         </div>
                     </div>
-                </li>
-                <li class="list-group-item">
-                    <div class="row">
-                        <div class="col-md-6">
-                            <div class="media">
-                                <div class="media-body">
-                                    <div class="media-heading">
-                                        <h3>GMX Mediacenter
-                                            <span>🇩🇪</span>
-                                        </h3>
-                                        <blockquote>
-                                            <p>Mit dem MediaCenter bietet Ihnen GMX eine professionelle, kostenlose
-                                                Cloud-Lösung
-                                                an.</p>
-                                        </blockquote>
-                                    </div>
-                                    <p>
-                                        <span class="glyphicon glyphicon-download-alt" aria-hidden="true"></span>
-                                        <a href="https://profiles.cyberduck.io/GMX%20Mediacenter.cyberduckprofile">Download</a>
-                                        connection profile
-                                    </p>
-                                    <p>
-                                        <span class="glyphicon glyphicon-question-sign" aria-hidden="true"></span>
-                                        <a href="https://trac.cyberduck.io/wiki/help/en/howto/gmx">Documentation</a>
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-md-6">
-                            <div class="media">
-                                <div class="media-body">
-                                    <div class="media-heading">
-                                        <h3>BigCommerce</h3>
-                                        <blockquote>
-                                            <p>Build your online store with BigCommerce.</p>
-                                        </blockquote>
-                                    </div>
-                                    <p>
-                                        <span class="glyphicon glyphicon-question-sign" aria-hidden="true"></span>
-                                        <a href="https://docs.cyberduck.io/protocols/webdav/bigcommerce/">Documentation</a>
-                                    </p>
-                                </div>
+                    <div class="col-md-6">
+                        <div class="media-body">
+                            <div class="media-heading">
+                                <h3>Seafile</h3>
+                                <p>
+                                    Access your files on <a href="https://seafile.com/">Seafile</a>
+                                    without installing their client and synchronizing all files to your computer.
+                                </p>
+                                <p>
+                                    <span class="glyphicon glyphicon-question-sign" aria-hidden="true"></span>
+                                    <a href="https://docs.cyberduck.io/protocols/webdav/seafile/">Documentation</a>
+                                </p>
+                                <blockquote>
+                                    <p>Seafile is an enterprise file hosting platform with high reliability and
+                                        performance. Put files on your own server. Sync and share files across
+                                        different devices, or access all the files as a virtual disk.</p>
+                                </blockquote>
                             </div>
                         </div>
                     </div>
-                </li>
-                <li class="list-group-item">
-                    <div class="row">
-                        <div class="col-md-6">
-                            <div class="media">
-                                <div class="media-body">
-                                    <div class="media-heading">
-                                        <h3>Box.com
-                                            <span>🇺🇸</span>
-                                        </h3>
-                                        <blockquote>
-                                            <p>Simple, secure file sharing and collaboration from anywhere.</p>
-                                        </blockquote>
-                                    </div>
-                                    <p>
-                                        <span class="glyphicon glyphicon-download-alt" aria-hidden="true"></span>
-                                        <a href="https://profiles.cyberduck.io/Box.cyberduckprofile">Download</a>
-                                        connection profile
-                                    </p>
-                                    <p>
-                                        <span class="glyphicon glyphicon-question-sign" aria-hidden="true"></span>
-                                        <a href="https://docs.cyberduck.io/protocols/webdav/box.com/">Documentation</a>
-                                    </p>
+                </div>
+            </li>
+            <li class="list-group-item">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="media">
+                            <div class="media-body">
+                                <div class="media-heading">
+                                    <h3>GMX Mediacenter
+                                        <span>🇩🇪</span>
+                                    </h3>
+                                    <blockquote>
+                                        <p>Mit dem MediaCenter bietet Ihnen GMX eine professionelle, kostenlose
+                                            Cloud-Lösung
+                                            an.</p>
+                                    </blockquote>
                                 </div>
-                            </div>
-                        </div>
-                        <div class="col-md-6">
-                            <div class="media">
-                                <div class="media-body">
-                                    <div class="media-heading">
-                                    </div>
-                                    <p>
-                                    </p>
-                                </div>
+                                <p>
+                                    <span class="glyphicon glyphicon-download-alt" aria-hidden="true"></span>
+                                    <a href="https://profiles.cyberduck.io/GMX%20Mediacenter.cyberduckprofile">Download</a>
+                                    connection profile
+                                </p>
+                                <p>
+                                    <span class="glyphicon glyphicon-question-sign" aria-hidden="true"></span>
+                                    <a href="https://trac.cyberduck.io/wiki/help/en/howto/gmx">Documentation</a>
+                                </p>
                             </div>
                         </div>
                     </div>
-                </li>
-            </ul>
-        </div>
+                    <div class="col-md-6">
+                        <div class="media">
+                            <div class="media-body">
+                                <div class="media-heading">
+                                    <h3>BigCommerce</h3>
+                                    <blockquote>
+                                        <p>Build your online store with BigCommerce.</p>
+                                    </blockquote>
+                                </div>
+                                <p>
+                                    <span class="glyphicon glyphicon-question-sign" aria-hidden="true"></span>
+                                    <a href="https://docs.cyberduck.io/protocols/webdav/bigcommerce/">Documentation</a>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </li>
+            <li class="list-group-item">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="media">
+                            <div class="media-body">
+                                <div class="media-heading">
+                                    <h3>Box.com
+                                        <span>🇺🇸</span>
+                                    </h3>
+                                    <blockquote>
+                                        <p>Simple, secure file sharing and collaboration from anywhere.</p>
+                                    </blockquote>
+                                </div>
+                                <p>
+                                    <span class="glyphicon glyphicon-download-alt" aria-hidden="true"></span>
+                                    <a href="https://profiles.cyberduck.io/Box.cyberduckprofile">Download</a>
+                                    connection profile
+                                </p>
+                                <p>
+                                    <span class="glyphicon glyphicon-question-sign" aria-hidden="true"></span>
+                                    <a href="https://docs.cyberduck.io/protocols/webdav/box.com/">Documentation</a>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="media">
+                            <div class="media-body">
+                                <div class="media-heading">
+                                </div>
+                                <p>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </li>
+        </ul>
     </body>
 </html>

@@ -8,29 +8,28 @@
         <meta name="template" content="protocol"/>
     </head>
     <body>
-        <div class="media">
-            <div class="media-body">
-                <h2>SMB
-                    <small>Connect to Windows File Shares or a Samba Linux Server.</small>
-                </h2>
-                <p>
-                    <span class="glyphicon glyphicon-question-sign" aria-hidden="true"></span>
-                    <a href="https://docs.cyberduck.io/protocols/smb/">Documentation</a>
-                </p>
-                <div class="alert alert-info">
-                    <h3>Interoperability</h3>
-                    <ul>
-                        <li>Windows 2016-2022 Server</li>
-                        <li>Linux Samba</li>
-                        <li>macOS</li>
-                        <li>Azure Files</li>
-                    </ul>
+        <h2>SMB
+            <small>Connect to Windows File Shares or a Samba Linux Server.</small>
+        </h2>
+        <p>
+            <span class="glyphicon glyphicon-question-sign" aria-hidden="true"></span>
+            <a href="https://docs.cyberduck.io/protocols/smb/">Documentation</a>
+        </p>
+        <h3>Connection Profiles</h3>
+        <ul class="list-unstyled alert alert-info">
+            <div class="media">
+                <div class="media-left">
+                    <img src="//cdn.cyberduck.io/img/ftp.png" width="128px">
+                </div>
+                <div class="media-body">
+                    <li><strong>Authentication with username and password</strong>
+                        <p>
+                            <span class="glyphicon glyphicon-heart" aria-hidden="true"></span> <em>The connection profile is bundled by default.</em>
+                        </p>
+                    </li>
                 </div>
             </div>
-            <div class="media-right">
-                <img src="//cdn.cyberduck.io/img/ftp.png" width="256px">
-            </div>
-        </div>
+        </ul>
         <h3>Features</h3>
         <div class="alert alert-warning">
             <div class="row">
@@ -58,6 +57,12 @@
                     <p><span class="glyphicon glyphicon-ok-sign" aria-hidden="true"></span>
                         <strong><a href="https://docs.cyberduck.io/protocols/smb/#authentication">Domain Login</a></strong><br>
                         Log in with a username in a Windows domain.
+                    </p>
+                </div>
+                <div class="col-md-4">
+                    <p><span class="glyphicon glyphicon-ok-sign" aria-hidden="true"></span>
+                        <strong><a href="https://docs.cyberduck.io/protocols/smb/#interoperability">Interoperability</a></strong><br>
+                        Windows Server 2016-2022, Linux Samba, macOS and Azure Files.
                     </p>
                 </div>
             </div>

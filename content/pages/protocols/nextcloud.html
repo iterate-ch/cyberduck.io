@@ -1,39 +1,76 @@
 <!DOCTYPE html>
 <html lang="en" xmlns="http://www.w3.org/1999/html">
     <head>
-        <title>Nextcloud &amp; ownCloud</title>
+        <title>Nextcloud, ownCloud &amp; OpenCloud</title>
         <meta name="slug" content="nextcloud"/>
         <meta name="lang" content="en"/>
         <meta name="status" content="hidden"/>
         <meta name="template" content="protocol"/>
     </head>
     <body>
-        <div class="media">
-            <div class="media-body">
-                <h2>Nextcloud &amp; ownCloud
-                    <small>
-                        Access your files on Nextcloud without syncing to your computer.
-                    </small>
-                </h2>
-                <p class="alert alert-info">
-                    <span class="glyphicon glyphicon-question-sign" aria-hidden="true"></span>
-                    <a href="https://docs.cyberduck.io/protocols/webdav/nextcloud/">Documentation</a>
-                </p>
-                <h3>Connection Profiles</h3>
-                <ul class="list-unstyled alert alert-info">
-                    <li><strong>Authentication with access key</strong>
-                        <p>
-                            <span class="glyphicon glyphicon-heart" aria-hidden="true"></span>
-                            <em>Nextcloud &amp; ownCloud</em> connection profile is bundled by default.
-                        </p>
-                    </li>
-                </ul>
-            </div>
-            <div class="media-right">
-                <img src="//cdn.cyberduck.io/img/nextcloud.png" width="256px">
-                <img src="//cdn.cyberduck.io/img/owncloud.png" width="256px">
+        <h2>Nextcloud, ownCloud &amp; OpenCloud
+            <small>
+                Access your files on Nextcloud, ownCloud and OpenCloud without syncing to your computer.
+            </small>
+        </h2>
+        <p>
+            <span class="glyphicon glyphicon-question-sign" aria-hidden="true"></span>
+            <a href="https://docs.cyberduck.io/protocols/webdav/nextcloud/">Documentation</a>
+        </p>
+        <h3>Connection Profiles</h3>
+        <h4>Installation</h4>
+        <div class="well">
+            <div class="media">
+                <div class="media-left">
+                    <img src="//cdn.cyberduck.io/img/cyberduck-document.png" width="128px">
+                </div>
+                <div class="media-body">
+                    <p>
+                        Download and double click the connection profile file (<tt>.cyberduckprofile</tt>) to open and
+                        register the profile with Cyberduck and Mountain Duck or alternatively enable in <i>Preferences → Profiles</i>.
+                        Connection profiles are shared between Cyberduck, <a href="https://duck.sh/">Cyberduck CLI</a>
+                        and <a href="https://mountainduck.io/">Mountain Duck</a>.
+                    </p>
+                </div>
             </div>
         </div>
+        <ul class="list-unstyled alert alert-info">
+            <div class="media">
+                <div class="media-left">
+                    <img src="//cdn.cyberduck.io/img/nextcloud.png" width="128px">
+                    <img src="//cdn.cyberduck.io/img/owncloud.png" width="128px">
+                </div>
+                <div class="media-body">
+                    <li><strong>Nextcloud</strong>
+                        <p>
+                            <span class="glyphicon glyphicon-heart" aria-hidden="true"></span>
+                            <em>The connection profile is bundled by default.</em>
+                        </p>
+                    </li>
+                    <li><strong>ownCloud</strong>
+                        <p>
+                            <span class="glyphicon glyphicon-heart" aria-hidden="true"></span>
+                            <em>The connection profile is bundled by default.</em>
+                        </p>
+                    </li>
+                    <li><strong>ownCloud Infinite Scale with OpenID Connect</strong>
+                        <p>
+                            <span class="glyphicon glyphicon-download-alt" aria-hidden="true"></span>
+                            <a href="https://profiles.cyberduck.io/ownCloud%20Infinite%20Scale%20(OpenID%20Connect).cyberduckprofile">Download</a>
+                            <em>ownCloud Infinite Scale (OpenID Connect)</em> connection profile for preconfigured
+                            settings
+                        </p>
+                    </li>
+                    <li><strong>OpenCloud with OpenID Connect</strong>
+                        <p>
+                            <span class="glyphicon glyphicon-download-alt" aria-hidden="true"></span>
+                            <a href="https://profiles.cyberduck.io/OpenCloud%20(OpenID%20Connect).cyberduckprofile">Download</a>
+                            <em>OpenCloud (OpenID Connect)</em> connection profile for preconfigured settings
+                        </p>
+                    </li>
+                </div>
+            </div>
+        </ul>
         <h3>Features</h3>
         <div class="alert alert-success">
             <div class="media">
@@ -43,7 +80,7 @@
                     </a>
                 </div>
                 <div class="media-body">
-                    <p>Alternative to <em>Nextcloud ior ownCloud client</em>. Selectively sync folders and files using <a href="https://mountainduck.io/">Mountain Duck</a>
+                    <p>Alternative to <em>Nextcloud or ownCloud client</em>. Selectively sync folders and files using <a href="https://mountainduck.io/">Mountain Duck</a>
                         instead of keeping a full copy of all files on your computer.</p>
                 </div>
             </div>
