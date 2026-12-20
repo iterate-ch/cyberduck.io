@@ -17,6 +17,14 @@
             @media (max-width: 767px) {
                 .download-box .col-sm-6 + .col-sm-6 { border-left: none; margin-top: 20px; }
             }
+            @media (min-width: 768px) {
+                .download-related { display: flex; }
+                .download-related > div > .panel { height: calc(100% - 20px); }
+            }
+            .download-related .media-left { min-width: 80px; text-align: center; }
+            .download-related .glyphicon-console { font-size: 48px; top: 8px; color: #777; }
+            .download-related .install { margin: 0 0 10px; padding: 0; list-style: none; }
+            .download-related .install li { margin-bottom: 4px; }
         </style>
         <div class="alert alert-info download-box">
             <div class="row">
@@ -65,6 +73,55 @@
                                 <small class="checksum">SHA-256
                                     <code>d5b96898ebf50c742168805825f865c89b890bb3195dcec7e38c9e5538b3341d</code></small>
                             </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row download-related">
+            <div class="col-sm-6">
+                <div class="panel panel-default">
+                    <div class="panel-body">
+                        <div class="media">
+                            <div class="media-left">
+                                <img width="64" height="64" src="//cdn.mountainduck.io/images/mountainduck_y_256.png" alt="Mountain Duck"/>
+                            </div>
+                            <div class="media-body">
+                                <h3 class="media-heading">Mountain Duck
+                                    <small>Mount server and cloud storage as a disk.</small>
+                                </h3>
+                                <p>
+                                    Work with remote files in Finder on macOS and File Explorer on Windows, in any
+                                    application, with files synced for offline use on demand. Uses the same bookmarks
+                                    and connection profiles as Cyberduck.
+                                </p>
+                                <a class="btn btn-default" href="https://mountainduck.io/">Get Mountain Duck</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-6">
+                <div class="panel panel-default">
+                    <div class="panel-body">
+                        <div class="media">
+                            <div class="media-left">
+                                <span class="glyphicon glyphicon-console" aria-hidden="true"></span>
+                            </div>
+                            <div class="media-body">
+                                <h3 class="media-heading">Cyberduck CLI
+                                    <small>Transfer files from the command line.</small>
+                                </h3>
+                                <p>
+                                    Upload, download and sync with all protocols supported by Cyberduck from a shell
+                                    or in scripts on Linux, macOS and Windows.
+                                </p>
+                                <ul class="install">
+                                    <li>macOS <code>brew install duck</code></li>
+                                    <li>Windows <code>choco install duck</code></li>
+                                </ul>
+                                <a class="btn btn-default" href="https://duck.sh/">Installation for Linux and more</a>
+                            </div>
                         </div>
                     </div>
                 </div>
