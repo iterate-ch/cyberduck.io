@@ -62,7 +62,7 @@
     {% if article.thumbnail %}
     <div class="blog-card-image"><img src="{{ article.thumbnail }}" alt="" loading="lazy"></div>
     {% else %}
-    <div class="blog-card-image placeholder {{ article.category.slug }}"><img src="//cdn.cyberduck.io/img/cyberduck-icon-rect-128.png" alt=""></div>
+    <div class="blog-card-image placeholder {{ article.category.slug }}"><img src="{% if article.category.slug == 'mountain-duck' %}//cdn.mountainduck.io/images/mountainduck_y_256.png{% else %}//cdn.cyberduck.io/img/cyberduck-icon-rect-128.png{% endif %}" alt=""></div>
     {% endif %}
     <div class="blog-card-body">
         <div class="blog-card-meta">
