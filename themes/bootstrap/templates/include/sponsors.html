@@ -8,7 +8,14 @@
         /* Same box for every logo so sponsors are shown at equal size */
         .sponsor-logos img { width: 160px; height: 48px; object-fit: contain; }
         .sponsor-logos.sponsor-logos-lg img, .iterate-logo { width: 220px; height: 66px; object-fit: contain; }
-        .text-center .sponsor-logos { justify-content: center; }
+        .sponsor-cta p { font-size: inherit; line-height: inherit; max-width: 540px; margin: 0; }
+    /* Logo left of the text, both centered as a group; stacked on small screens */
+    .sponsor-cta-body { display: flex; align-items: center; justify-content: center; gap: 30px; margin: 20px auto; text-align: left; }
+    .sponsor-cta-body > a { flex-shrink: 0; }
+    @media (max-width: 767px) {
+        .sponsor-cta-body { flex-direction: column; gap: 15px; text-align: center; }
+    }
+    .text-center .sponsor-logos { justify-content: center; }
         /* Space between the last section and the footer */
         .section:last-child { margin-bottom: 40px; }
         /* Third-party logos are designed for light backgrounds; keep their colors in dark mode */

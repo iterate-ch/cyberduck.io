@@ -162,26 +162,22 @@
             </dl>
         </div>
 
-        <div class="section">
+        <div class="jumbotron section text-center sponsor-cta">
             <h3>Interested in sponsoring?
                 <small>Write to us and we'll get back to you within two business days.</small>
             </h3>
-            <div class="media">
-                <div class="media-left media-middle">
-                    <a href="https://iterate.ch/"><img class="iterate-logo" src="https://iterate.ch/img/iterate.svg" alt="iterate GmbH"></a>
-                </div>
-                <div class="media-body media-middle">
-                    <p>
-                        Sponsorships are a business arrangement with <a href="https://iterate.ch/">iterate GmbH</a>,
-                        the company that develops Cyberduck and <a href="https://mountainduck.io/">Mountain Duck</a>.
-                        You sign the agreement with and receive invoices from iterate GmbH.
-                    </p>
-                    <a class="btn btn-primary btn-lg"
-                       href="mailto:{{ SPONSOR_EMAIL }}?subject={{ 'Cyberduck sponsorship'|urlencode }}">
-                        Contact us
-                    </a>
-                </div>
+            <div class="sponsor-cta-body">
+                <a href="https://iterate.ch/"><img class="iterate-logo" src="https://iterate.ch/img/iterate.svg" alt="iterate GmbH"></a>
+                <p>
+                    Sponsorships are a business arrangement with <a href="https://iterate.ch/">iterate GmbH</a>,
+                    the company that develops Cyberduck and <a href="https://mountainduck.io/">Mountain Duck</a>.
+                    You sign the agreement with and receive invoices from iterate GmbH.
+                </p>
             </div>
+            <a class="btn btn-primary btn-lg"
+               href="mailto:{{ SPONSOR_EMAIL }}?subject={{ 'Cyberduck sponsorship'|urlencode }}">
+                Contact us
+            </a>
         </div>
     </section>
 {% endblock %}
