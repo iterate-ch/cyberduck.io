@@ -10,6 +10,33 @@
         </h2>
 {% endmacro %}
 
+{#- Contributing without money: a panel on /donate, a single line on /download -#}
+{% macro others(panel=False) %}
+{% if panel %}
+                <div class="panel panel-default">
+                    <div class="panel-body">
+                        <h3>Code and translations
+                            <small>Contribute without money.</small>
+                        </h3>
+                        <p>
+                            Cyberduck is open source. Send a pull request with a fix or feature, or help translate
+                            Cyberduck into your language.
+                        </p>
+                        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                            <a class="btn btn-default" href="https://github.com/iterate-ch/cyberduck">Source code</a>
+                            <a class="btn btn-default" href="https://github.com/iterate-ch/cyberduck/blob/master/CONTRIBUTING.md">Translations</a>
+                        </div>
+                    </div>
+                </div>
+{% else %}
+        <p>
+            Not a payment? You can also contribute
+            <a href="https://github.com/iterate-ch/cyberduck">code</a> or
+            <a href="https://github.com/iterate-ch/cyberduck/blob/master/CONTRIBUTING.md">translations</a>.
+        </p>
+{% endif %}
+{% endmacro %}
+
 {% macro organizations() %}
                 <div class="panel panel-default">
                     <div class="panel-body">
@@ -21,7 +48,7 @@
                             supports. A recurring sponsorship keeps it maintained and gives you support and
                             compliance assurance.
                         </p>
-                        <a class="btn btn-primary" href="{{ SITEURL }}/sponsor">Sponsor Cyberduck</a>
+                        <a class="btn btn-success" href="{{ SITEURL }}/sponsor">Sponsor Cyberduck</a>
                     </div>
                 </div>
 {% endmacro %}
