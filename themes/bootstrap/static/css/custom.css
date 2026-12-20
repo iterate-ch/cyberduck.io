@@ -676,7 +676,7 @@ tt {
     display: block;
     margin: 4px 0 14px;
     font-style: normal;
-    font-size: 13px;
+    font-size: 14px;
     color: #888;
 }
 
@@ -684,27 +684,27 @@ tt {
     display: block;
     position: relative;
     margin: 0 0 6px;
-    padding: 5px 10px 5px 29px;
+    padding: 5px 10px 5px 30px;
     text-align: left;
     white-space: normal;
-    font-size: 12px;
+    font-size: 14px;
     border-radius: 6px;
 }
 
 .page-changelog td:first-child .btn:before {
     content: "\e025";
     position: absolute;
-    top: 7px;
+    top: 9px;
     left: 10px;
     font-family: 'Glyphicons Halflings';
-    font-size: 11px;
+    font-size: 12px;
     color: #888;
 }
 
 .page-changelog td:first-child .alert {
     margin: 12px 0 0;
     padding: 7px 10px;
-    font-size: 12px;
+    font-size: 14px;
     border: 0;
     border-radius: 6px;
 }
@@ -713,9 +713,9 @@ tt {
     margin: 0;
 }
 
-/* Same size as Bootstrap's small */
+/* Fixed size so nested lists do not shrink further */
 .page-changelog td:last-child li {
-    font-size: 85%;
+    font-size: 14px;
     margin-bottom: 6px;
     line-height: 1.55;
 }
@@ -735,9 +735,18 @@ tt {
     border-radius: 999px;
 }
 
+/* Labels and the Latest badge are the only size besides the 14px text */
+.page-changelog td:last-child li .label {
+    font-size: 12px;
+}
+
+/* Same size as the tt elements next to it */
+.page-changelog td:last-child code {
+    font-size: inherit;
+}
+
 /* Ticket references including their parentheses, wrapped as <span class="ticket">(<a>#1234</a>)</span> */
 .page-changelog .ticket {
-    font-size: 12px;
     color: #999;
 }
 
@@ -759,7 +768,7 @@ tt {
     border-radius: 999px;
     background: #2c2c2c;
     color: #fff;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 600;
     letter-spacing: 0;
     vertical-align: 5px;
@@ -785,7 +794,7 @@ tt {
     border-radius: 999px;
     background: #fff;
     color: #555;
-    font-size: 13px;
+    font-size: 14px;
     line-height: 1.4;
 }
 
