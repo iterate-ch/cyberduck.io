@@ -521,7 +521,34 @@ section#products a:hover .label-default, section#products a:focus .label-default
 }
 
 .alert {
-    border-radius: 10px;
+    color: inherit;
+    border-width: 1px 1px 1px 6px;
+    border-radius: 8px;
+}
+
+/* Alerts: tinted background with a colored accent on the left, text in the body color */
+.alert-warning {
+    background-color: #fffbea;
+    border-color: #f0e2a8;
+    border-left-color: #ffd54f;
+}
+
+.alert-info {
+    background-color: #eef7fb;
+    border-color: #c9e3ef;
+    border-left-color: #5bc0de;
+}
+
+.alert-success {
+    background-color: #f0f8ef;
+    border-color: #cfe6cc;
+    border-left-color: #5cb85c;
+}
+
+.alert-danger {
+    background-color: #fdf0ef;
+    border-color: #efc8c5;
+    border-left-color: #d9534f;
 }
 
 .panel {
@@ -1171,28 +1198,26 @@ html.cd-dark .table-bordered, html.cd-dark .table-bordered > thead > tr > th, ht
 }
 
 /* Alerts */
+html.cd-dark .alert-info, html.cd-dark .alert-success, html.cd-dark .alert-warning, html.cd-dark .alert-danger {
+    color: var(--cd-text);
+    background-color: var(--cd-surface);
+    border-color: var(--cd-border);
+}
+
 html.cd-dark .alert-info {
-    color: #a9d6e8;
-    background-color: #15313b;
-    border-color: #1f4655;
+    border-left-color: #5bc0de;
 }
 
 html.cd-dark .alert-success {
-    color: #a8dba6;
-    background-color: #17321a;
-    border-color: #244a27;
+    border-left-color: #5cb85c;
 }
 
 html.cd-dark .alert-warning {
-    color: #ecd391;
-    background-color: #3a2f12;
-    border-color: #54441a;
+    border-left-color: #ffd54f;
 }
 
 html.cd-dark .alert-danger {
-    color: #f0aba5;
-    background-color: #3d1a18;
-    border-color: #592522;
+    border-left-color: #d9534f;
 }
 
 html.cd-dark .alert .alert-link, html.cd-dark .alert a:where(:not(.btn, .label)) {
