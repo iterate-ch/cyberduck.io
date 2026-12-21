@@ -7,6 +7,8 @@ Author: David Kocher
 Slug: google-drive-api-usage-limits-2027
 Summary: Google is introducing new usage tiers for Google Workspace APIs including Google Drive. From 2027, connections using the OAuth client ID built into Cyberduck and Mountain Duck are likely to be severely rate limited. Register your own client ID to keep access.
 
+![Google Workspace](/2026/12/Google-Workspace-Header.png)
+
 Google has informed us about new usage limits for the Google Workspace APIs, starting with Gmail, Drive and Calendar. The changes apply to the OAuth client ID that Cyberduck and Mountain Duck register with Google and use by default when you connect to *Google Drive*.
 
 <div class="alert alert-warning" role="alert"><strong>Action recommended:</strong> Connections to Google Drive using the default client ID are likely to be severely rate limited from 2027. To avoid interruptions, <a href="https://docs.cyberduck.io/tutorials/custom_oauth_client_id/">register your own OAuth client ID</a> with Google.</div>
