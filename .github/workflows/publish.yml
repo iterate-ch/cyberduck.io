@@ -95,7 +95,7 @@ jobs:
           mode: upload
           url: '${{ secrets.SFTP_URL }}'
           path: 'changes/*'
-          args: '--existing compare --preserve --verbose'
+          args: '--existing compare --preserve --parallel 10 --verbose'
 
       # Saved only after a successful upload so that the next build compares against what is deployed
       - name: Save Deployed Output
