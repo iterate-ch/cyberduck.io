@@ -1,21 +1,16 @@
 #!/usr/bin/env python3
 """Set modification dates of the built site so that unchanged files keep a stable date.
 
-Usage: set-mtimes.py <previous-output> <new-output> [<changes>]
+Usage: set-mtimes.py <previous-output> <new-output>
 
 - File identical to the one in <previous-output>: reuse its modification date.
 - Static file mirrored from a source file: date of the last commit touching the source.
 - Anything else (generated): date of HEAD, the commit being built.
 
 duck then only transfers files that differ when run with `--existing compare --preserve`.
-
-When <changes> is given, every file not identical to the previous output is also copied there, keeping
-its relative path and date, so that only these need to be uploaded. Prints `changed=<count>` to
-$GITHUB_OUTPUT when set.
 """
 import filecmp
 import os
-import shutil
 import subprocess
 import sys
 
@@ -39,7 +34,7 @@ def commit_times():
     return times
 
 
-def main(previous, output, changes=None):
+def main(previous, output):
     head = int(git('show', '-s', '--format=%ct', 'HEAD').strip())
     sources = commit_times()
     counts = {'cached': 0, 'source': 0, 'generated': 0}
@@ -55,16 +50,8 @@ def main(previous, output, changes=None):
                                (head, 'generated'))
             counts[kind] += 1
             os.utime(path, (t, t))
-            if changes and kind != 'cached':
-                target = os.path.join(changes, rel)
-                os.makedirs(os.path.dirname(target), exist_ok=True)
-                shutil.copy2(path, target)
     print(f'Set modification dates: {counts}')
-    changed = counts['source'] + counts['generated']
-    if changes and os.environ.get('GITHUB_OUTPUT'):
-        with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
-            f.write(f'changed={changed}\n')
 
 
 if __name__ == '__main__':
-    main(*sys.argv[1:4])
+    main(*sys.argv[1:3])

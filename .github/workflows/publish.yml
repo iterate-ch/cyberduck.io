@@ -43,20 +43,13 @@ jobs:
           pelican content -s publishconf.py
 
       - name: Set modification dates
-        id: mtimes
-        run: |
-          mkdir -p changes
-          python .github/scripts/set-mtimes.py previous output changes
+        run: python .github/scripts/set-mtimes.py previous output
 
-      - name: Save Build
+      - name: Save Cache
         uses: actions/cache/save@v6
         with:
-          key: build-${{ github.run_id }}
-          path: |
-            ./output
-            ./changes
-    outputs:
-      changed: ${{ steps.mtimes.outputs.changed }}
+          key: output-${{ github.sha }}
+          path: ./output
   publish:
     name: Publish
     runs-on: ubuntu-latest
@@ -65,17 +58,13 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
-      - name: Restore Build
+      - name: Restore Cache
         uses: actions/cache/restore@v6
         with:
-          key: build-${{ github.run_id }}
-          path: |
-            ./output
-            ./changes
-          fail-on-cache-miss: true
+          key: output-${{ github.sha }}
+          path: ./output
 
       - name: Credentials
-        if: needs.build.outputs.changed != '0'
         id: identity
         env:
           SFTP_IDENTITY: ${{ secrets.SFTP_IDENTITY }}
@@ -83,9 +72,7 @@ jobs:
           echo "$SFTP_IDENTITY" > private-key.pem
           echo "KEYFILE=private-key.pem" >> "$GITHUB_OUTPUT"
 
-      # Only files that differ from the previously deployed output
       - name: Upload
-        if: needs.build.outputs.changed != '0'
         uses: iterate-ch/cyberduck-cli-action@v1
         id: upload
         env:
@@ -94,12 +81,5 @@ jobs:
         with:
           mode: upload
           url: '${{ secrets.SFTP_URL }}'
-          path: 'changes/*'
+          path: 'output/*'
           args: '--existing compare --preserve --parallel 10 --verbose'
-
-      # Saved only after a successful upload so that the next build compares against what is deployed
-      - name: Save Deployed Output
-        uses: actions/cache/save@v6
-        with:
-          key: output-${{ github.sha }}
-          path: ./output
