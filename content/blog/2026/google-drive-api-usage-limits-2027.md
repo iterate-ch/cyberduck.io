@@ -32,7 +32,7 @@ The combined usage of our users exceeds these limits by a wide margin. Once all 
 
 We are not alone. Other open source projects relying on a shared client ID face the same issue, as [announced by rclone](https://forum.rclone.org/t/google-drive-and-google-photos-users-action-required/54005) for its Google Drive and Google Photos users.
 
-**Update December 21, 2026:** Google Cloud support has confirmed that there is no exemption for open source or desktop applications. The only exception applies to applications for internal use within an organization. There is also no option to cap charges on the Scaled tier: usage above the daily free allowance is billed automatically. Registering your own OAuth client ID is therefore the only way to continue using Google Drive without interruption.
+<div class="alert alert-info" role="alert"><strong>Update December 21, 2026:</strong> Google Cloud support has confirmed that there is no exemption for open source or desktop applications. The only exception applies to applications for internal use within an organization. There is also no option to cap charges on the Scaled tier: usage above the daily free allowance is billed automatically. Registering your own OAuth client ID is therefore the only way to continue using Google Drive without interruption.</div>
 
 ## What You Can Do
 
