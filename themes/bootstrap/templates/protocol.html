@@ -1,12 +1,31 @@
 {% extends "page.html" %}
-{% import "include/sponsors.html" as sponsors with context %}
 
 {% block content %}
 {% if page.sponsor and page.sponsor in SPONSORS %}
-    {{ sponsors.style() }}
+    {% set sponsor = SPONSORS[page.sponsor] %}
+    <style>
+        .sponsor-badge { display: flex; align-items: center; gap: 15px; }
+        .sponsor-badge img { max-height: 40px; max-width: 120px; margin-left: auto; }
+        /* Third-party logos are designed for light backgrounds; keep their colors in dark mode */
+        html.cd-dark .sponsor-badge img { box-sizing: content-box; background: #fff; padding: 8px 14px; border-radius: 8px; }
+    </style>
+    {% set badge %}
+    <div class="alert alert-success sponsor-badge">
+        <div>
+            <span class="glyphicon glyphicon-heart" aria-hidden="true"></span>
+            Maintenance of the {{ sponsor.protocol_name }} connection is sponsored by
+            <strong><a href="{{ sponsor.url }}">{{ sponsor.name }}</a></strong>.
+            <br/>
+            <small>{{ sponsor.tier }} sponsor &middot; <a href="{{ SITEURL }}/sponsor#protocol">Become a sponsor &rarr;</a></small>
+        </div>
+        {% if sponsor.tier == 'Gold' %}
+            <img src="{{ sponsor.logo }}" alt="{{ sponsor.name }}"/>
+        {% endif %}
+    </div>
+    {% endset %}
     {# Insert the sponsor badge right after the page title #}
     <div class="container page-{{ page.slug }}">
-        {{ page.content|replace('</h2>', '</h2>' ~ sponsors.badge(SPONSORS[page.sponsor]), 1) }}
+        {{ page.content|replace('</h2>', '</h2>' ~ badge, 1) }}
     </div>
 {% else %}
 {{ super() }}

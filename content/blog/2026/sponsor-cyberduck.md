@@ -15,7 +15,7 @@ Sponsorships are recurring and billed monthly or yearly. There are three plans:
 
 -   **Bronze** is a general sponsorship of the development of Cyberduck as a whole. It includes your logo and link on the [sponsors page](https://cyberduck.io/sponsor), volume registration keys for your organization, and billing with invoices and purchase orders.
 -   **Silver** adds priority email support with a response within 2 business days, and compliance documents for vendor assessments: a security questionnaire, a software bill of materials (SBOM) and our vulnerability disclosure policy.
--   **Gold** is a protocol sponsorship. It funds the maintenance of a specific protocol connection, such as the one to your storage platform or the one your workflows depend on. The protocol page shows a badge for your sponsorship. Gold adds a support SLA with a response within 1 business day, a prominent logo on the sponsors page and a quarterly roadmap call with the developers.
+-   **Gold** is a protocol sponsorship. It funds the maintenance of a specific protocol connection, such as the one to your storage platform or the one your workflows depend on. The protocol page shows a badge for your sponsorship. Gold adds a support SLA with agreed response times, a prominent logo on the sponsors page and a quarterly roadmap call with the developers.
 
 Pricing is on request. You can cancel before each renewal.
 
@@ -25,7 +25,7 @@ Protocol sponsorships are not new. [Files.com](https://cyberduck.io/files.com/) 
 
 ## Support and Compliance Documents
 
-We regularly receive requests to fill in security questionnaires or to commit to response times for support. As a small team, we can only answer these within a sponsorship. The [help page](https://cyberduck.io/help/#business) now links to the plans for organizations that need guaranteed response times.
+We regularly receive requests to fill in security questionnaires or to commit to response times for support. As a small team, we can only answer these within a sponsorship. See the [sponsorship plans](https://cyberduck.io/sponsor) if your organization needs guaranteed response times.
 
 ## For Individuals
 

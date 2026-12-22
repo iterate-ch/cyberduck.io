@@ -11,6 +11,54 @@ small, .small {
     margin-top: 0;
 }
 
+.panel h1, .panel h2, .panel h3 {
+    margin-top: 0;
+}
+
+/* List with green check marks. Selector with ul to keep the bottom margin inside .alert */
+ul.check-list {
+    list-style: none;
+    padding: 0;
+    margin: 10px 0 15px;
+}
+
+.check-list li {
+    position: relative;
+    padding: 3px 0 3px 22px;
+}
+
+.check-list li:before {
+    content: "\2713";
+    position: absolute;
+    left: 0;
+    color: #5cb85c;
+    font-weight: bold;
+}
+
+.check-list li small {
+    color: var(--cd-muted, #777);
+}
+
+/* Add to .row with .col-sm-* columns to give the panels and alerts inside equal height */
+@media (min-width: 768px) {
+    .row-equal, .row-equal > [class*="col-"] {
+        display: flex;
+    }
+
+    .row-equal {
+        flex-wrap: wrap;
+    }
+
+    .row-equal:before, .row-equal:after {
+        content: none;
+    }
+
+    .row-equal > [class*="col-"] > .panel, .row-equal > [class*="col-"] > .alert {
+        flex: 1;
+        min-width: 0;
+    }
+}
+
 /* Vertical spacing between page sections */
 .section {
     margin-top: 40px;
@@ -1506,15 +1554,6 @@ html.cd-dark .post-body code {
 
 html.cd-dark .post-body pre {
     background: var(--cd-surface);
-}
-
-/* Sponsors (styles inline in include/sponsors.html) */
-html.cd-dark .sponsor-tiers .list-group-item.inherited {
-    color: var(--cd-muted);
-}
-
-html.cd-dark .sponsor-tiers .list-group-item .glyphicon-ok {
-    color: #7fcf7c;
 }
 
 /* Mastodon posts (toots.css) */

@@ -1,0 +1,20 @@
+{% extends "page.html" %}
+{% import "include/contribute.html" as contribute with context %}
+
+{% block content %}
+    {% set band %}
+    <div class="alert alert-success">
+        <small class="text-muted text-uppercase">For organizations</small>
+        <h3>Your company relies on Cyberduck? Become a sponsor.</h3>
+        {{ contribute.organization_benefits() }}
+        <p>
+            <a class="btn btn-success btn-lg" href="{{ SITEURL }}/sponsor">Sponsor Cyberduck</a>
+        </p>
+        <p><small class="text-muted">Bronze, Silver and Gold plans</small></p>
+    </div>
+    {% endset %}
+    {# Insert the sponsor band at the marker in content/pages/help.html #}
+    <div class="container page-{{ page.slug }}">
+        {{ page.content|replace('<!-- sponsor-band -->', band) }}
+    </div>
+{% endblock %}

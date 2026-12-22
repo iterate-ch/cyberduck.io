@@ -8,23 +8,14 @@
         </section>
     {% endif %}
     {% block contribute %}
-    <style>
-        /* Vertical divider between the individual and organization columns on wide screens */
-        @media (min-width: 992px) {
-            .contribute-split { display: flex; }
-            .contribute-split > .contribute-aside { border-left: 1px solid #e5e5e5; }
-            html.cd-dark .contribute-split > .contribute-aside { border-left-color: var(--cd-border); }
-        }
-    </style>
     <section class="container">
         {{ contribute.intro() }}
-        <div class="row contribute-split">
+        <div class="row" style="margin-top: 20px">
             <div class="col-md-8" id="individual">
                 <div class="panel panel-default">
                     <div class="panel-body">
-                        <h3>For individuals
-                            <small>Donate and get a registration key.</small>
-                        </h3>
+                        <small class="text-muted text-uppercase">For individuals</small>
+                        <h3>Donate and get a registration key.</h3>
                         <p>
                             Contribute 10 USD or more and you receive a registration key that registers Cyberduck to
                             your name and turns off the donation prompt shown after installing or updating. The key
@@ -35,9 +26,17 @@
                     </div>
                 </div>
             </div>
-            <div class="col-md-4 contribute-aside">
-                {{ contribute.organizations() }}
-                {{ contribute.others(panel=True) }}
+            <div class="col-md-4">
+                <div class="alert alert-success" id="organization">
+                    <small class="text-muted text-uppercase">For organizations</small>
+                    <h3>Sponsor Cyberduck</h3>
+                    <p>
+                        Your company relies on Cyberduck across many workstations or builds on a protocol it
+                        supports.
+                    </p>
+                    {{ contribute.organization_benefits() }}
+                    <a class="btn btn-success btn-lg btn-block" href="{{ SITEURL }}/sponsor">See sponsorship plans</a>
+                </div>
             </div>
         </div>
     </section>
