@@ -22,6 +22,10 @@
   width: 100%;
   background: white;
 }
+html.cd-dark #card-element {
+  background: var(--cd-surface);
+  border-color: var(--cd-border-strong);
+}
     </style>
     <fieldset id="payment-creditcard">
         <div class="form-group">
@@ -52,27 +56,33 @@
             //<![CDATA[
             $(function () {
                 var elements = stripe.elements();
-                var style = {
-                  base: {
-                    color: '#32325d',
-                    fontSmoothing: 'antialiased',
-                    fontSize: '16px',
-                    '::placeholder': {
-                      color: '#aab7c4'
-                    },
-                    ':-webkit-autofill': {
-                      color: '#32325d',
-                    },
-                  },
-                  invalid: {
-                    color: '#fa755a',
-                    iconColor: '#fa755a',
-                    ':-webkit-autofill': {
-                      color: '#fa755a',
-                    },
-                  }
-                };
-                var cardElement = elements.create("card", { style: style });
+                // Styles inside the iframe cannot be set with CSS. Matches the color mode set as class cd-dark in base.html
+                function card_style() {
+                    var dark = $("html").hasClass("cd-dark");
+                    var color = dark ? '#f1f1f3' : '#32325d';
+                    return {
+                      base: {
+                        color: color,
+                        iconColor: color,
+                        fontSmoothing: 'antialiased',
+                        fontSize: '16px',
+                        '::placeholder': {
+                          color: dark ? '#9b9ba2' : '#aab7c4'
+                        },
+                        ':-webkit-autofill': {
+                          color: color,
+                        },
+                      },
+                      invalid: {
+                        color: '#fa755a',
+                        iconColor: '#fa755a',
+                        ':-webkit-autofill': {
+                          color: '#fa755a',
+                        },
+                      }
+                    };
+                }
+                var cardElement = elements.create("card", { style: card_style() });
                 // Stripe injects an iframe into the DOM
                 cardElement.mount("#card-element");
                 // Handle real-time validation errors from the card Element.
@@ -80,6 +90,10 @@
                       $("#payment-submit").disabled = event.empty;
                       $("#payment-result").textContent = event.error ? event.error.message : "";
                 });
+                // Follow changes of the color mode
+                new MutationObserver(function() {
+                    cardElement.update({ style: card_style() });
+                }).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
                 $("#payment")[0].addEventListener('submit', function(ev) {
                     ev.preventDefault();
                     grecaptcha.ready(function() {
