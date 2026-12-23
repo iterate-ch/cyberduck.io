@@ -22,6 +22,16 @@
   width: 100%;
   background: white;
 }
+#card-error {
+  color: #a94442;
+}
+html.cd-dark #card-element {
+  background: var(--cd-surface);
+  border-color: var(--cd-border-strong);
+}
+html.cd-dark #card-error {
+  color: #fa755a;
+}
     </style>
     <fieldset id="payment-creditcard">
         <div class="form-group">
@@ -39,49 +49,67 @@
             </div>
             <!-- Display a payment form -->
             <div id="card-element"></div>
-            <p class="help-block"></p>
+            <p class="help-block" id="card-error" role="alert"></p>
             <button type="submit" class="btn btn-primary btn-lg btn-block" id="payment-submit">
                 <div class="spinner hidden" id="spinner"></div>
                 Process Payment
             </button>
         </div>
-        <p class="help-block" id="card-error" role="alert"></p>
         <p class="help-block result-message hidden"></p>
     </fieldset>
     <script charset="utf-8" type="text/javascript">
             //<![CDATA[
             $(function () {
                 var elements = stripe.elements();
-                var style = {
-                  base: {
-                    color: '#32325d',
-                    fontSmoothing: 'antialiased',
-                    fontSize: '16px',
-                    '::placeholder': {
-                      color: '#aab7c4'
-                    },
-                    ':-webkit-autofill': {
-                      color: '#32325d',
-                    },
-                  },
-                  invalid: {
-                    color: '#fa755a',
-                    iconColor: '#fa755a',
-                    ':-webkit-autofill': {
-                      color: '#fa755a',
-                    },
-                  }
-                };
-                var cardElement = elements.create("card", { style: style });
+                // Styles inside the iframe cannot be set with CSS. Matches the color mode set as class cd-dark in base.html
+                function card_style() {
+                    var dark = $("html").hasClass("cd-dark");
+                    var color = dark ? '#f1f1f3' : '#32325d';
+                    return {
+                      base: {
+                        color: color,
+                        iconColor: color,
+                        fontSmoothing: 'antialiased',
+                        fontSize: '16px',
+                        '::placeholder': {
+                          color: dark ? '#9b9ba2' : '#aab7c4'
+                        },
+                        ':-webkit-autofill': {
+                          color: color,
+                        },
+                      },
+                      invalid: {
+                        color: '#fa755a',
+                        iconColor: '#fa755a',
+                        ':-webkit-autofill': {
+                          color: '#fa755a',
+                        },
+                      }
+                    };
+                }
+                var cardElement = elements.create("card", { style: card_style() });
                 // Stripe injects an iframe into the DOM
                 cardElement.mount("#card-element");
                 // Handle real-time validation errors from the card Element.
+                var card_complete = false;
                 cardElement.on('change', function(event) {
-                      $("#payment-submit").disabled = event.empty;
-                      $("#payment-result").textContent = event.error ? event.error.message : "";
+                    card_complete = event.complete;
+                    $("#card-error").text(event.error ? event.error.message : "");
                 });
+                // Follow changes of the color mode
+                new MutationObserver(function() {
+                    cardElement.update({ style: card_style() });
+                }).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
                 $("#payment")[0].addEventListener('submit', function(ev) {
                     ev.preventDefault();
+                    if(!card_complete) {
+                        // Keep a more specific validation error
+                        if(!$("#card-error").text()) {
+                            $("#card-error").text("Please enter your complete card details.");
+                        }
+                        cardElement.focus();
+                        return;
+                    }
                     grecaptcha.ready(function() {
                         grecaptcha.execute('6Ld3Z6gUAAAAAMCmA8MKvO8So41ZgHFXIvoiNjvH', {action: 'payment'}).then(function(captchatoken) {
                             const formdata = new FormData($("form#payment")[0]);
@@ -98,7 +126,7 @@
                             }).then(function(data) {
                                 // Stripe automatically displays a modal if the card requires authentication
                                 // like 3D Secure, where the customer must enter a passcode or other piece of identifying information to finalize the purchase.
-                                stripe.confirmCardPayment(data.client_secret,
+                                return stripe.confirmCardPayment(data.client_secret,
                                     {
                                         payment_method: {card: cardElement},
                                     }
@@ -129,6 +157,8 @@
                             }).catch(function(error) {
                                 payment_error(error);
                             });
+                        }, function(error) {
+                            payment_error(error);
                         });
                     });
                 });

@@ -1,9 +1,10 @@
 <div>
     <script type="text/javascript">
         function payment_error(message) {
+            $("#payment-result").removeClass("hide");
             $("#payment-result").removeClass("alert-info");
             $("#payment-result").addClass("alert-danger");
-            $("#payment-result").text(message);
+            $("#payment-result").text(message || "The payment could not be processed. Please try again.");
             $("#payment-submit").removeAttr("disabled");
             $("#payment-creditcard").removeAttr("disabled");
             $("#payment-key").removeAttr("disabled");

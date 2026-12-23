@@ -42,7 +42,7 @@
                 });
                 paymentRequestElement.on('click', function(ev) {
                     if(!$("form#payment")[0].reportValidity()) {
-                        event.preventDefault();
+                        ev.preventDefault();
                         return;
                     }
                     var amount = !$("#amount").val() ? $("#amount").text() : $("#amount").val();
@@ -69,7 +69,7 @@
                                 }
                                 return result.json();
                             }).then(function(data) {
-                                stripe.confirmCardPayment(data.client_secret,
+                                return stripe.confirmCardPayment(data.client_secret,
                                     {
                                         payment_method: event.paymentMethod.id,
                                     },
@@ -111,6 +111,10 @@
                                 // Report to the browser that the payment failed
                                 event.complete("fail");
                             });
+                        }, function(error) {
+                            payment_error(error);
+                            // Report to the browser that the payment failed
+                            event.complete("fail");
                         });
                     });
                 });
