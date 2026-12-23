@@ -126,7 +126,7 @@ html.cd-dark #card-error {
                             }).then(function(data) {
                                 // Stripe automatically displays a modal if the card requires authentication
                                 // like 3D Secure, where the customer must enter a passcode or other piece of identifying information to finalize the purchase.
-                                stripe.confirmCardPayment(data.client_secret,
+                                return stripe.confirmCardPayment(data.client_secret,
                                     {
                                         payment_method: {card: cardElement},
                                     }
@@ -157,6 +157,8 @@ html.cd-dark #card-error {
                             }).catch(function(error) {
                                 payment_error(error);
                             });
+                        }, function(error) {
+                            payment_error(error);
                         });
                     });
                 });
