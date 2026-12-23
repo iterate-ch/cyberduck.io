@@ -94,6 +94,10 @@
                                 payment_error("Payment with PayPal canceled. Please choose another payment method");
                             },
                             onError: function(err) {
+                                if(!$("form#payment")[0].checkValidity()) {
+                                    // Missing input is already reported by the browser
+                                    return;
+                                }
                                 payment_error(err);
                             }
                         }, '#paypal-button');
