@@ -1,6 +1,6 @@
 Title: Google Drive users: register your own OAuth client ID before April 2027
 Date: 2026-12-11 12:00
-Modified: 2026-12-21 12:00
+Modified: 2026-12-23 12:00
 Category: Cyberduck
 Categories: Cyberduck, Mountain Duck
 Author: David Kocher
@@ -33,6 +33,8 @@ The combined usage of our users exceeds these limits by a wide margin. Once all 
 We are not alone. Other open source projects relying on a shared client ID face the same issue, as [announced by rclone](https://forum.rclone.org/t/google-drive-and-google-photos-users-action-required/54005) for its Google Drive and Google Photos users.
 
 <div class="alert alert-info" role="alert"><strong>Update December 21, 2026:</strong> Google Cloud support has confirmed that there is no exemption for open source or desktop applications. The only exception applies to applications for internal use within an organization. There is also no option to cap charges on the Scaled tier: usage above the daily free allowance is billed automatically. Registering your own OAuth client ID is therefore the only way to continue using Google Drive without interruption.</div>
+
+<div class="alert alert-info" role="alert"><strong>Update December 23, 2026:</strong> Google Cloud support has escalated our request to the Google Workspace API product and pricing teams. We have asked for an exception for open source projects, for quota to be attributed to individual users, or for more time to migrate. There is no date for a decision yet.</div>
 
 ## What You Can Do
 
