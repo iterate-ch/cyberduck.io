@@ -42,7 +42,7 @@
                 });
                 paymentRequestElement.on('click', function(ev) {
                     if(!$("form#payment")[0].reportValidity()) {
-                        event.preventDefault();
+                        ev.preventDefault();
                         return;
                     }
                     var amount = !$("#amount").val() ? $("#amount").text() : $("#amount").val();
