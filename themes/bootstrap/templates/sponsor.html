@@ -87,20 +87,6 @@
             </div>
         </div>
 
-        <div class="well well-lg section text-center">
-            <h2>Our sponsors</h2>
-            <p class="lead">Thank you for keeping Cyberduck free for everyone.</p>
-            <div class="sponsor-logos">
-                {% for key, sponsor in SPONSORS|dictsort %}
-                    <div>
-                        <a href="{{ SITEURL }}/{{ sponsor.protocol }}" title="{{ sponsor.name }} &middot; {{ sponsor.tier }} sponsor">
-                            <img src="{{ sponsor.logo }}" alt="{{ sponsor.name }}"/>
-                        </a>
-                    </div>
-                {% endfor %}
-            </div>
-        </div>
-
         <div class="row row-equal section">
             {% for tier in tiers %}
                 <div class="col-sm-4">
@@ -137,6 +123,20 @@
                     </div>
                 </div>
             {% endfor %}
+        </div>
+
+        <div class="well well-lg section text-center">
+            <h2>Our sponsors</h2>
+            <p class="lead">Thank you for keeping Cyberduck free for everyone.</p>
+            <div class="sponsor-logos">
+                {% for key, sponsor in SPONSORS|dictsort %}
+                <div>
+                    <a href="{{ SITEURL }}/{{ sponsor.protocol }}" title="{{ sponsor.name }} &middot; {{ sponsor.tier }} sponsor">
+                        <img src="{{ sponsor.logo }}" alt="{{ sponsor.name }}"/>
+                    </a>
+                </div>
+                {% endfor %}
+            </div>
         </div>
 
         <div class="row section">
