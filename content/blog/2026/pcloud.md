@@ -30,7 +30,6 @@ pCloud keeps each account in either the United States or the European Union, and
 -   **Browse and transfer.** Upload and download files and folders. Interrupted downloads can be resumed.
 -   **Organize.** Create, rename, move, copy and delete files and folders.
 -   **Share.** Choose *File → Share…* to create a public download link for a file or folder.
--   **Check your storage.** See how much space is used and available in your account.
 
 ## Already Using WebDAV?
 
