@@ -3,6 +3,12 @@
   -->
 
 <fieldset id="payment-paypal">
+    <style type="text/css">
+/* Browsers paint an opaque background behind an iframe with a different color scheme, visible in the button corners */
+#paypal-button {
+  color-scheme: light;
+}
+    </style>
     <div id="paypal-button"></div>
     <script>
         $(function() {
