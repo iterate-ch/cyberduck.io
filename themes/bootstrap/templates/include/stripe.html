@@ -22,9 +22,15 @@
   width: 100%;
   background: white;
 }
+#card-error {
+  color: #a94442;
+}
 html.cd-dark #card-element {
   background: var(--cd-surface);
   border-color: var(--cd-border-strong);
+}
+html.cd-dark #card-error {
+  color: #fa755a;
 }
     </style>
     <fieldset id="payment-creditcard">
@@ -43,13 +49,12 @@ html.cd-dark #card-element {
             </div>
             <!-- Display a payment form -->
             <div id="card-element"></div>
-            <p class="help-block"></p>
+            <p class="help-block" id="card-error" role="alert"></p>
             <button type="submit" class="btn btn-primary btn-lg btn-block" id="payment-submit">
                 <div class="spinner hidden" id="spinner"></div>
                 Process Payment
             </button>
         </div>
-        <p class="help-block" id="card-error" role="alert"></p>
         <p class="help-block result-message hidden"></p>
     </fieldset>
     <script charset="utf-8" type="text/javascript">
@@ -86,9 +91,10 @@ html.cd-dark #card-element {
                 // Stripe injects an iframe into the DOM
                 cardElement.mount("#card-element");
                 // Handle real-time validation errors from the card Element.
+                var card_complete = false;
                 cardElement.on('change', function(event) {
-                      $("#payment-submit").disabled = event.empty;
-                      $("#payment-result").textContent = event.error ? event.error.message : "";
+                    card_complete = event.complete;
+                    $("#card-error").text(event.error ? event.error.message : "");
                 });
                 // Follow changes of the color mode
                 new MutationObserver(function() {
@@ -96,6 +102,14 @@ html.cd-dark #card-element {
                 }).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
                 $("#payment")[0].addEventListener('submit', function(ev) {
                     ev.preventDefault();
+                    if(!card_complete) {
+                        // Keep a more specific validation error
+                        if(!$("#card-error").text()) {
+                            $("#card-error").text("Please enter your complete card details.");
+                        }
+                        cardElement.focus();
+                        return;
+                    }
                     grecaptcha.ready(function() {
                         grecaptcha.execute('6Ld3Z6gUAAAAAMCmA8MKvO8So41ZgHFXIvoiNjvH', {action: 'payment'}).then(function(captchatoken) {
                             const formdata = new FormData($("form#payment")[0]);
