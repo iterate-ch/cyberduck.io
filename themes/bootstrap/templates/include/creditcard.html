@@ -1,6 +1,7 @@
 <div>
     <script type="text/javascript">
         function payment_error(message) {
+            $("#payment-result").removeClass("hide");
             $("#payment-result").removeClass("alert-info");
             $("#payment-result").addClass("alert-danger");
             $("#payment-result").text(message);

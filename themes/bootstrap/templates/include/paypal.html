@@ -18,7 +18,8 @@
                 }, function(clientErr, clientInstance) {
                     // This could happen if there is a network error or if the authorization is invalid.
                     if (clientErr) {
-                        payment_error(clientErr);
+                        // Other payment methods remain available
+                        console.error(clientErr);
                         return;
                     }
                     // Create a Paypal checkout
@@ -29,7 +30,8 @@
                         // This could happen if there was a network error or if it's incorrectly
                         // configured.
                         if (paypalCheckoutErr) {
-                            payment_error(paypalCheckoutErr);
+                            // Other payment methods remain available
+                            console.error(paypalCheckoutErr);
                             return;
                         }
                         // Set up PayPal with the checkout.js library
