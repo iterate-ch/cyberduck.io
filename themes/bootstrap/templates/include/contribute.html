@@ -1,0 +1,39 @@
+{#- Shared by /donate (register.html), /download (download.html) and /help (help.html). Import with context for SITEURL. -#}
+
+{% macro intro() %}
+        <h2>Contribute to Cyberduck
+            <small>
+                Cyberduck is <a class="ext" href="http://www.gnu.org/philosophy/free-sw.html">free
+                software</a>. It costs money to write, support and distribute it, and that money
+                comes from the people and companies who use it. You can also contribute
+                <a href="https://github.com/iterate-ch/cyberduck">code</a> or
+                <a href="https://github.com/iterate-ch/cyberduck/blob/master/CONTRIBUTING.md">translations</a>.
+            </small>
+        </h2>
+{% endmacro %}
+
+{#- What organizations get with a sponsorship -#}
+{% macro organization_benefits() %}
+        <ul class="check-list">
+            <li>Volume registration keys for your organization</li>
+            <li>Priority support with response times <small>(Silver and Gold)</small></li>
+            <li>Compliance documents for procurement <small>(Silver and Gold)</small></li>
+            <li>Invoice billing and purchase orders</li>
+        </ul>
+{% endmacro %}
+
+{#- Sponsor logos linking to the sponsored protocol page -#}
+{% macro sponsored_by() %}
+        <hr/>
+        <h6 class="text-muted">Sponsored by</h6>
+        <ul class="list-inline">
+            {% for key, sponsor in SPONSORS|dictsort %}
+                <li>
+                    <a href="{{ SITEURL }}/{{ sponsor.protocol }}" title="{{ sponsor.name }} &middot; {{ sponsor.tier }} sponsor">
+                        <img class="img-thumbnail" src="{{ sponsor.logo }}" alt="{{ sponsor.name }}"
+                             style="width: 110px; height: 40px; object-fit: contain; background: #fff"/>
+                    </a>
+                </li>
+            {% endfor %}
+        </ul>
+{% endmacro %}

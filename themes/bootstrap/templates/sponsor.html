@@ -1,0 +1,206 @@
+{% extends "page.html" %}
+
+{% set tiers = [
+    {
+        'name': 'Bronze',
+        'icon': 'heart',
+        'kind': 'General sponsorship',
+        'description': 'A recurring contribution to the development of Cyberduck as a whole.',
+        'summary': 'Support ongoing development.',
+        'features': [
+            'Logo and link on the sponsors page',
+            'Volume registration keys for your organization',
+            'Invoice billing and purchase orders',
+        ],
+    },
+    {
+        'name': 'Silver',
+        'icon': 'fire',
+        'kind': 'General sponsorship',
+        'description': 'A recurring contribution to the development of Cyberduck as a whole.',
+        'summary': 'Support with assurance for your deployment.',
+        'inherits': 'Bronze',
+        'features': [
+            'Priority email support with response within 2 business days',
+            'Compliance documents: security questionnaire, SBOM, vulnerability disclosure policy',
+        ],
+    },
+    {
+        'name': 'Gold',
+        'icon': 'queen',
+        'id': 'protocol',
+        'kind': 'Protocol sponsorship',
+        'description': 'Fund the maintenance of a specific protocol connection, such as your storage platform or the one your workflows depend on. That protocol\'s page shows your sponsorship.',
+        'examples': True,
+        'summary': 'Sponsor a protocol and help set priorities.',
+        'inherits': 'Silver',
+        'features': [
+            'Protocol sponsorship with a badge on the protocol page',
+            'Prominent logo on the sponsors page',
+            'Support SLA with agreed response times',
+            'Quarterly roadmap call with the developers',
+        ],
+    },
+] %}
+
+{% block content %}
+    <style>
+        /* Same box for every logo so sponsors are shown at equal size, on white because the logos are designed for light backgrounds */
+        .sponsor-logos { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px 40px; margin-top: 30px; }
+        .sponsor-logos img { width: 220px; max-width: 100%; height: 80px; object-fit: contain; background: #fff; padding: 12px 20px; border-radius: 8px; }
+        .iterate-logo { width: 220px; height: 66px; object-fit: contain; }
+        .iterate-logo { object-position: left; }
+        /* Space between the last section and the footer */
+        .section:last-child { margin-bottom: 40px; }
+    </style>
+    <section class="container">
+        <h2>Sponsor Cyberduck
+            <small>
+                Cyberduck has been developed as open source for more than 20 years.
+                Thousands of organizations use Cyberduck to move data to and from servers, cloud storage and
+                archives. Sponsoring funds the ongoing maintenance, security and protocol work that your teams rely
+                on, and gives your organization a direct line to the developers.
+            </small>
+        </h2>
+
+        <div class="row section">
+            <div class="col-sm-4">
+                <h3><span class="glyphicon glyphicon-refresh" aria-hidden="true"></span> Keep it maintained</h3>
+                <p>
+                    Your sponsorship pays for security fixes, compatibility with new macOS and Windows releases, and
+                    upkeep of the protocols you connect to.
+                </p>
+            </div>
+            <div class="col-sm-4">
+                <h3><span class="glyphicon glyphicon-road" aria-hidden="true"></span> Have a say</h3>
+                <p>
+                    Tell us which protocols and features matter to your organization. Gold sponsors discuss the roadmap
+                    with the developers every quarter.
+                </p>
+            </div>
+            <div class="col-sm-4">
+                <h3><span class="glyphicon glyphicon-envelope" aria-hidden="true"></span> Get answers</h3>
+                <p>
+                    Email support with defined response times, and the documents your procurement and security teams ask
+                    for, with Silver and Gold.
+                </p>
+            </div>
+        </div>
+
+        <div class="row row-equal section">
+            {% for tier in tiers %}
+                <div class="col-sm-4">
+                    <div class="panel panel-default"{% if tier.id %} id="{{ tier.id }}"{% endif %}>
+                        <div class="panel-heading">
+                            <h3 class="panel-title"><span class="glyphicon glyphicon-{{ tier.icon }}" aria-hidden="true"></span> {{ tier.name }}</h3>
+                            <small class="text-muted">{{ tier.summary }}</small>
+                        </div>
+                        <div class="panel-body">
+                            <h4>{{ tier.kind }}</h4>
+                            <p>{{ tier.description }}</p>
+                            {% if tier.examples %}
+                                <p class="text-muted">
+                                    {% for key, sponsor in SPONSORS|dictsort %}
+                                        <a href="{{ SITEURL }}/{{ sponsor.protocol }}">{{ sponsor.protocol_name }}</a>
+                                        {%- if not loop.last %} and {% endif %}
+                                    {%- endfor %} are sponsored this way.
+                                </p>
+                            {% endif %}
+                            {% if tier.inherits %}
+                                <p class="text-muted">Everything in {{ tier.inherits }}, plus</p>
+                            {% endif %}
+                            <ul class="check-list">
+                                {% for feature in tier.features %}
+                                    <li>{{ feature }}</li>
+                                {% endfor %}
+                            </ul>
+                            <p class="text-muted">Recurring, billed monthly or yearly. Pricing on request.</p>
+                            <a class="btn btn-default"
+                               href="mailto:{{ SPONSOR_EMAIL }}?subject={{ ('Cyberduck ' ~ tier.name ~ ' sponsorship')|urlencode }}">
+                                Contact us
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+
+        <div class="well well-lg section text-center">
+            <h2>Our sponsors</h2>
+            <p class="lead">Thank you for keeping Cyberduck free for everyone.</p>
+            <div class="sponsor-logos">
+                {% for key, sponsor in SPONSORS|dictsort %}
+                <div>
+                    <a href="{{ SITEURL }}/{{ sponsor.protocol }}" title="{{ sponsor.name }} &middot; {{ sponsor.tier }} sponsor">
+                        <img src="{{ sponsor.logo }}" alt="{{ sponsor.name }}"/>
+                    </a>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="row section">
+            <div class="col-sm-4">
+                <h3 class="media-heading">Deploying Cyberduck in your organization?</h3>
+                <p class="text-muted">
+                    Many sponsors deploy Cyberduck widely and need more than software. We can help with this.
+                </p>
+            </div>
+            <div class="col-sm-8">
+                <ul class="check-list">
+                    <li>Support with agreed response times (SLA)</li>
+                    <li>Compliance and security documentation for vendor assessments</li>
+                    <li>Volume registration keys, and deployment through MDM or software distribution</li>
+                    <li>Invoicing with purchase orders and tax forms</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="row section">
+            <div class="col-sm-4">
+                <h3 class="media-heading">Frequently asked questions</h3>
+            </div>
+            <div class="col-sm-8">
+                <dl>
+                    <dt>Is sponsoring a donation?</dt>
+                    <dd><p>No. You receive an invoice for it.</p></dd>
+                    <dt>Can we sponsor a protocol that isn't supported yet?</dt>
+                    <dd><p>Yes. Contact us to discuss.</p></dd>
+                    <dt>Can we cancel?</dt>
+                    <dd><p>Yes. Sponsorships renew monthly or yearly and you can cancel before each renewal.</p></dd>
+                    <dt>Does sponsorship include Mountain Duck?</dt>
+                    <dd><p><a href="https://mountainduck.io/">Mountain Duck</a> is a separate product. Ask us about
+                        combined arrangements.</p></dd>
+                    <dt>We only need a few registration keys.</dt>
+                    <dd><p>You don't need to be a sponsor for that. <a href="{{ SITEURL }}/donate#individual">Donate</a>
+                        and set the number of installations.</p></dd>
+                </dl>
+            </div>
+        </div>
+
+        <div class="alert alert-success section">
+            <div class="row">
+                <div class="col-sm-4">
+                    <p><a href="https://iterate.ch/"><img class="iterate-logo" src="https://iterate.ch/img/iterate.svg" alt="iterate GmbH"></a></p>
+                </div>
+                <div class="col-sm-8">
+                    <h3>Interested in sponsoring?</h3>
+                    <p>
+                        Sponsorships are a business arrangement with <a href="https://iterate.ch/">iterate GmbH</a>,
+                        the company that develops Cyberduck and <a href="https://mountainduck.io/">Mountain Duck</a>.
+                        You sign the agreement with and receive invoices from iterate GmbH.
+                    </p>
+                    <p class="text-muted">
+                        <small>Write to us and we'll get back to you within two business days.</small>
+                    </p>
+                    <p>
+                        <a class="btn btn-success btn-lg"
+                           href="mailto:{{ SPONSOR_EMAIL }}?subject={{ 'Cyberduck sponsorship'|urlencode }}">
+                            Contact us
+                        </a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}

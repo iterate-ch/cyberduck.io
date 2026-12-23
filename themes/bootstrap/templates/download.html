@@ -1,11 +1,41 @@
 {% extends "page.html" %}
+{% import "include/contribute.html" as contribute with context %}
 
 {% block content %}
 <div class="container">
     <p class="help-block"></p>
     {% include "include/adsense.html" %}
 </div>
-<section class="container">
-    {{ page.content }}
-</section>
+    <section class="container">
+        {{ contribute.intro() }}
+        <div class="row row-equal">
+            <div class="col-sm-6">
+                <div class="panel panel-default">
+                    <div class="panel-body">
+                        <small class="text-muted text-uppercase">For individuals</small>
+                        <h3 class="media-heading">Donate</h3>
+                        <p class="text-muted">One time, from 10 USD</p>
+                        <ul class="check-list">
+                            <li>Personal registration key for all your computers</li>
+                            <li>Turns off the donation prompt</li>
+                            <li>Pay by card or PayPal</li>
+                        </ul>
+                        <a class="btn btn-default btn-lg" href="{{ SITEURL }}/donate">Donate</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-6">
+                <div class="alert alert-success">
+                    <small class="text-muted text-uppercase">For organizations</small>
+                    <h3 class="media-heading">Sponsor</h3>
+                    <p class="text-muted">Recurring, billed monthly or yearly</p>
+                    {{ contribute.organization_benefits() }}
+                    <a class="btn btn-success btn-lg" href="{{ SITEURL }}/sponsor">See sponsorship plans &rarr;</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="container">
+        {{ page.content }}
+    </section>
 {% endblock %}
