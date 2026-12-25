@@ -1,0 +1,94 @@
+{% extends "page.html" %}
+
+{% block content %}
+{% set list %}
+{% if PROFILES %}
+    <p>
+        {{ PROFILES_COUNT }} connection profiles for {{ PROFILES|length }} providers and protocols are available to download.
+    </p>
+    <div class="js-profiles-search hidden">
+        <label class="sr-only" for="profiles-search">Search connection profiles</label>
+        <input type="search" class="form-control" id="profiles-search" autocomplete="off"
+               placeholder="Search by provider, region or protocol">
+        <p class="help-block js-profiles-status" role="status"></p>
+    </div>
+    <ul class="list-group js-profiles-list">
+        {% for provider in PROFILES %}
+        {% set protocols = provider.protocols|join(', ') %}
+        <li class="list-group-item" data-provider="{{ provider.name|e }}">
+            {% if provider.profiles|length == 1 %}
+            {% set profile = provider.profiles[0] %}
+            <span class="glyphicon glyphicon-download-alt" aria-hidden="true"></span>
+            <a href="{{ profile.url|e }}" data-profile="{{ (profile.name ~ ' ' ~ profile.description ~ ' ' ~ profile.protocol)|e }}">{{ profile.description|e }}</a>
+            <small class="text-muted">{{ protocols|e }}</small>
+            {% else %}
+            <details>
+                <summary><strong>{{ provider.name|e }}</strong> <span class="caret" aria-hidden="true"></span> <small class="text-muted">{{ protocols|e }} &middot; {{ provider.profiles|length }} profiles</small></summary>
+                <ul class="list-unstyled">
+                    {% for profile in provider.profiles %}
+                    <li>
+                        <span class="glyphicon glyphicon-download-alt" aria-hidden="true"></span>
+                        <a href="{{ profile.url|e }}" data-profile="{{ (profile.name ~ ' ' ~ profile.description ~ ' ' ~ profile.protocol)|e }}">{{ profile.description|e }}</a>
+                        {% if provider.protocols|length > 1 %}<small class="text-muted">{{ profile.protocol|e }}</small>{% endif %}
+                    </li>
+                    {% endfor %}
+                </ul>
+            </details>
+            {% endif %}
+        </li>
+        {% endfor %}
+    </ul>
+    <script>
+        (function () {
+            var input = document.getElementById('profiles-search');
+            var status = document.querySelector('.js-profiles-status');
+            /* Ignore case and accents */
+            function normalize(text) {
+                return text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+            }
+            var providers = Array.prototype.map.call(document.querySelectorAll('.js-profiles-list > li'), function (row) {
+                return {
+                    row: row,
+                    details: row.querySelector('details'),
+                    profiles: Array.prototype.map.call(row.querySelectorAll('[data-profile]'), function (link) {
+                        return {
+                            row: link.parentNode,
+                            text: normalize(row.getAttribute('data-provider') + ' ' + link.getAttribute('data-profile'))
+                        };
+                    })
+                };
+            });
+            function filter() {
+                var terms = normalize(input.value).split(/\s+/).filter(Boolean);
+                var total = 0;
+                providers.forEach(function (provider) {
+                    var matches = 0;
+                    provider.profiles.forEach(function (profile) {
+                        var match = terms.every(function (term) { return profile.text.indexOf(term) !== -1; });
+                        profile.row.classList.toggle('hidden', !match);
+                        if (match) { matches++; }
+                    });
+                    provider.row.classList.toggle('hidden', !matches);
+                    if (provider.details) { provider.details.open = terms.length > 0 && matches > 0; }
+                    total += matches;
+                });
+                status.textContent = !terms.length ? '' : total === 0 ? 'No matching connection profiles.' :
+                    total + (total === 1 ? ' matching connection profile.' : ' matching connection profiles.');
+            }
+            document.querySelector('.js-profiles-search').classList.remove('hidden');
+            input.addEventListener('input', filter);
+            /* The browser may restore the search when navigating back */
+            window.addEventListener('pageshow', function () { if (input.value) { filter(); } });
+        })();
+    </script>
+{% else %}
+    <p>
+        Search for your provider in <em>Preferences &rarr; Profiles</em> or browse the
+        <a href="https://github.com/iterate-ch/profiles">profiles repository</a>.
+    </p>
+{% endif %}
+{% endset %}
+    <div class="container page-{{ page.slug }}">
+        {{ page.content|replace('<div id="profiles-list"></div>', list, 1) }}
+    </div>
+{% endblock %}

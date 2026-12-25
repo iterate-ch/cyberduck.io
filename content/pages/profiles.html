@@ -5,43 +5,73 @@
         <meta name="slug" content="profiles"/>
         <meta name="status" content="hidden"/>
         <meta name="lang" content="en"/>
+        <meta name="template" content="profiles"/>
+        <meta name="description" content="Find and install connection profiles with preconfigured settings for hosting and storage providers in Cyberduck, Mountain Duck and Cyberduck CLI."/>
     </head>
     <body>
         <h2>Connection Profiles
             <small>
-                Straight forward setup for supported hosting &amp; storage providers
+                Preconfigured settings for hosting &amp; storage providers
             </small>
         </h2>
         <p>
-            Connection profiles (<tt>.cyberduckprofile</tt>) describe specific connection settings for a hosting
-            provider to make it easier to setup a connection to your provider. A connection profile installed
-            adds a provider option in the protocol selection dropdown menu. Then create a new bookmark and only
-            enter your credentials. Ready to connect!
+            A connection profile (<code>.cyberduckprofile</code>) contains the connection settings for a service
+            provider. Install it, choose the provider when adding a bookmark, and enter your credentials.
         </p>
-        <h3>Installation</h3>
-        <h4>Installation from .cyberduckprofile file</h4>
+        <p>
+            <span class="glyphicon glyphicon-question-sign" aria-hidden="true"></span>
+            <a href="https://docs.cyberduck.io/protocols/profiles/">Documentation</a>
+        </p>
+        <h3 id="installation">Installation</h3>
+        <p>
+            Installed connection profiles are shared between Cyberduck, <a href="https://duck.sh/">Cyberduck CLI</a>
+            and <a href="https://mountainduck.io/">Mountain Duck</a>.
+        </p>
+        <h4>Install from Preferences</h4>
+        <div class="well">
+            <p>
+                Open <em>Preferences → Profiles</em> in Cyberduck or Mountain Duck, search for your provider and
+                select the checkbox to install the profile.
+            </p>
+            <img src="//cdn.cyberduck.io/img/preferences-profiles.png" class="img-responsive" width="600px"
+                 alt="Profiles tab in the Cyberduck preferences with a searchable list of connection profiles"/>
+        </div>
+        <h4>Install from a file</h4>
         <div class="well">
             <div class="media">
                 <div class="media-left">
-                    <img src="//cdn.cyberduck.io/img/cyberduck-document.png" width="128px">
+                    <img src="//cdn.cyberduck.io/img/cyberduck-document.png" width="128px" alt=""/>
                 </div>
                 <div class="media-body">
                     <p>
-                        Download and double click the connection profile file (<tt>.cyberduckprofile</tt>) to open and
-                        register the profile with Cyberduck and Mountain Duck or alternatively enable in <i>Preferences → Profiles</i>.
-                        Connection profiles are shared between Cyberduck, <a href="https://duck.sh/">Cyberduck CLI</a>
-                        and <a href="https://mountainduck.io/">Mountain Duck</a>.
+                        <a href="#providers">Download</a> a connection profile and double-click the
+                        <code>.cyberduckprofile</code> file to install it.
                     </p>
                 </div>
             </div>
         </div>
-        <h4>Preferences</h4>
-        <div class="well">
-            <p>
-                Easily activate additional connection profiles not enabled by default in the <em>Profiles</em>
-                tab in <em>Cyberduck → Preferences</em></a>. Refer to the <a href="https://docs.cyberduck.io/protocols/profiles/">documentation</a>.
-            </p>
-            <img src="//cdn.cyberduck.io/img/preferences-profiles.png" class="img-responsive" title="Preferences"/>
+        <h3 id="custom">Create your own</h3>
+        <div class="alert alert-warning">
+            <div class="row">
+                <div class="col-md-6">
+                    <p><span class="glyphicon glyphicon-user" aria-hidden="true"></span>
+                        <strong>For teams</strong><br>
+                        Preconfigure the settings for your organization in a custom profile and share the file with your
+                        team. Refer to the
+                        <a href="https://docs.cyberduck.io/protocols/profiles/#technical-file-format-specification">file format</a>.
+                    </p>
+                </div>
+                <div class="col-md-6">
+                    <p><span class="glyphicon glyphicon-cloud" aria-hidden="true"></span>
+                        <strong>For service providers</strong><br>
+                        Open a pull request in the
+                        <a href="https://github.com/iterate-ch/profiles">profiles repository</a> to make your service
+                        available in <em>Preferences → Profiles</em>.
+                    </p>
+                </div>
+            </div>
         </div>
+        <h3 id="providers">Find your provider</h3>
+        <div id="profiles-list"></div>
     </body>
 </html>

@@ -5,6 +5,8 @@
     <title>{{page.title}}</title>
 {% endblock %}
 
+{% block description %}{% if page.description %}<meta name="description" content="{{ page.description|e }}">{% else %}{{ super() }}{% endif %}{% endblock %}
+
 {% block headerclass %}default{% endblock %}
 
 {% block banner %}

@@ -105,6 +105,7 @@ PLUGIN_PATHS = ['plugins']
 PLUGINS = [
     'multicat',
     'blogcards',
+    'profiles',
     'minify'
 ]
 
